@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BhumiExpert v5.0 — About Us, News & Feature Updates</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263348;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #93c5fd;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a { color: #cbd5e1; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-green { background: #059669; color: #fff; }
+    .btn-green:hover { background: #047857; }
+    .btn-ghost { background: var(--surface-2); color: #e2e8f0; border-color: var(--border); }
+    .btn-ghost:hover { background: #334155; }
+
+    /* Notice Banner */
+    .notice-banner {
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .notice-warn { background: rgba(245, 158, 11, 0.13); border: 1px solid rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .notice-info { background: rgba(59, 130, 246, 0.13); border: 1px solid rgba(59, 130, 246, 0.45); color: #bfdbfe; }
+    .notice-ok { background: rgba(16, 185, 129, 0.13); border: 1px solid rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+    .notice-alert { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.5); color: #fecaca; }
+
+    .notice-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      letter-spacing: 0.5px;
+      margin-right: 6px;
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 20px;
+      padding: 34px 28px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0f172a 0%, #172554 65%, #0c4a6e 100%);
+      border: 1px solid #2c3f63;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.25;
+      color: #fff;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      max-width: 760px;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 780px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .stat-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .stat-val { font-size: 20px; font-weight: 800; color: #fff; }
+    .stat-lbl { font-size: 11px; color: #93c5fd; margin-top: 2px; }
+
+    /* Sections */
+    section { margin-top: 28px; }
+    .sec-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sec-title h2 { margin: 0; font-size: 20px; color: #fff; }
+    .sec-title span { font-size: 12px; color: var(--muted); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    /* Updates Timeline */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .updates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .update-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .update-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .tag-FEATURE { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .tag-FIX { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .tag-NEWS { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+    .tag-NOTICE { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    .update-item h3 { margin: 4px 0 6px; font-size: 16px; color: #fff; }
+    .update-item p { margin: 0 0 10px; font-size: 13px; color: #cbd5e1; }
+    .update-item ul { margin: 0; padding-left: 18px; font-size: 13px; color: #94a3b8; }
+    .update-item li { margin-bottom: 4px; }
+
+    /* Features / About Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .mini-card h3 { margin: 0 0 8px; font-size: 15px; color: #fff; }
+    .mini-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 780px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .footer {
+      margin: 36px 0 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <img src="logo.png" alt="BhumiExpert Logo" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-name">BhumiExpert v5.0</div>
+          <div class="brand-sub">BanglarBhumi &amp; WBReg Automation Suite</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About Us</a>
+        <a href="#updates">News &amp; Updates</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#contact">Support &amp; License</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="noticeBannerHost"></div>
+
+    <section class="hero">
+      <span class="hero-badge" id="heroVersionBadge">Official Info Hub • v5.0.0 Progressive</span>
+      <h1>Built for Fast, Accurate West Bengal Land Portal Workflows</h1>
+      <p>
+        BhumiExpert is a productivity companion for advocates, deed writers, cyber cafes, and property
+        consultants working daily on BanglarBhumi and WB Registration — engineered for speed,
+        offline West Bengal district/mouza lookup, clean A4 ROR &amp; Query prints, and reliable login sessions.
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a id="ctaTelegram" class="btn btn-primary" href="https://t.me/BhumiDeskExpert" target="_blank" rel="noopener">
+          Telegram Channel / Support
+        </a>
+        <a class="btn btn-ghost" href="#updates">View Latest Updates &amp; Notices</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val">23 / 349</div>
+          <div class="stat-lbl">WB Districts &amp; Blocks Offline</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">43,071</div>
+          <div class="stat-lbl">Embedded West Bengal Mouzas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">17 Tools</div>
+          <div class="stat-lbl">BanglarBhumi + WBReg Automation</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">PC &amp; Mobile</div>
+          <div class="stat-lbl">Chrome, Edge, Firefox &amp; Android</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sec-title">
+        <h2>About BhumiExpert</h2>
+        <span>Why professionals rely on it daily</span>
+      </div>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h3>Offline All-WB Excel Bulk Mutation</h3>
+          <p>
+            Prepare multiple Mutation applications &amp; Transferors offline using clean separated dropdown menus
+            backed by all 23 Districts, 349 Blocks, 258 ROs, and 43,071 Mouzas — then auto-fill live portal forms in one click.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h3>Live Login Fix &amp; Fast Portal Workflow</h3>
+          <p>
+            Includes license-gated portal login/OTP compatibility fixes, instant searchable Mouza dropdowns,
+            Case No. Year toggles (2026/2027), Cross-Profile Applicant/Seller memory, and auto CAPTCHA filling.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h3>Clean A4 Printing &amp; WBReg OCR</h3>
+          <p>
+            Generate crisp A4 PDFs for Khatian, Plot, Case Status &amp; GRN receipts alongside WB Registration Deed OCR,
+            automated Search/Certified Copy prefill, and multi-browser support.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates">
+      <div class="sec-title">
+        <h2>News Updates &amp; Feature Notices</h2>
+        <span id="lastUpdatedMeta">Updated regularly via GitHub</span>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" data-filter="ALL">All</button>
+        <button type="button" class="filter-btn" data-filter="FEATURE">Feature Updates</button>
+        <button type="button" class="filter-btn" data-filter="FIX">Bug &amp; Portal Fixes</button>
+        <button type="button" class="filter-btn" data-filter="NOTICE">Notices</button>
+        <button type="button" class="filter-btn" data-filter="NEWS">News</button>
+      </div>
+
+      <div id="updatesHost" class="updates-list"></div>
+    </section>
+
+    <section id="platforms">
+      <div class="sec-title">
+        <h2>Supported Browsers &amp; Builds</h2>
+        <span>Desktop &amp; Android</span>
+      </div>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h3>PC Chromium (.ZIP)</h3>
+          <p>Google Chrome &amp; Microsoft Edge Desktop build with fixed 440×550 workspace UI and full Login/OTP &amp; Bulk Excel automation.</p>
+        </div>
+        <div class="mini-card">
+          <h3>PC Firefox (.XPI / .ZIP)</h3>
+          <p>Native Firefox MV3 package supporting declarativeNetRequest session fixes, All-WB offline Excel importer, and WBReg automation.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Android Edge Canary (.CRX / .ZIP)</h3>
+          <p>Mobile-optimized package signed in CRX3 format with responsive touch popup controls for Android field work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="sec-title">
+        <h2>License Activation, Support &amp; Disclaimer</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="card">
+          <h3 style="margin:0 0 8px; color:#fff;">Contact &amp; License Activation</h3>
+          <p style="margin:0 0 12px; font-size:13px; color:#cbd5e1;">
+            Open the BhumiExpert extension popup ➜ <strong>License</strong> tab, copy your <code>BDX-XXXXXXXX</code> Device ID,
+            and message us for activation or support:
+          </p>
+          <p style="margin:0 0 6px; font-size:13px;">
+            <strong>Telegram:</strong> <a id="contactTgLink" href="https://t.me/BhumiDeskExpert" target="_blank" rel="noopener">@BhumiDeskExpert</a>
+          </p>
+          <p style="margin:0; font-size:13px;">
+            <strong>Email:</strong> <a id="contactEmailLink" href="mailto:ebhumi.arif@gmail.com">ebhumi.arif@gmail.com</a>
+          </p>
+        </div>
+
+        <div class="card" style="background:rgba(245,158,11,0.08); border-color:rgba(245,158,11,0.35);">
+          <h3 style="margin:0 0 8px; color:#fbbf24;">Portal Dependency Notice</h3>
+          <p style="margin:0; font-size:12px; color:#fde68a;">
+            BhumiExpert is an independent browser productivity tool and is not affiliated with the Government of West Bengal.
+            Features depend on official BanglarBhumi (<code>banglarbhumi.gov.in</code>) and WB Registration (<code>wbregistration.gov.in</code>)
+            portal uptime and structure.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="yrSpan">2026</span> BhumiExpert — Built for West Bengal Land Portal Workflows.</div>
+      <div><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></div>
+    </footer>
+  </main>
+
+  <script src="updates-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const meta = window.BHUMI_SITE_META || {};
+      const notice = window.BHUMI_NOTICE_BANNER || null;
+      const updates = Array.isArray(window.BHUMI_UPDATES) ? window.BHUMI_UPDATES : [];
+
+      if (meta.version) {
+        document.getElementById("heroVersionBadge").textContent = `Official Info Hub • v${meta.version} Progressive`;
+      }
+      if (meta.lastUpdated) {
+        document.getElementById("lastUpdatedMeta").textContent = `Last updated: ${meta.lastUpdated}`;
+      }
+      if (meta.telegramUrl) {
+        document.getElementById("ctaTelegram").href = meta.telegramUrl;
+        const tg = document.getElementById("contactTgLink");
+        tg.href = meta.telegramUrl;
+        tg.textContent = meta.telegramHandle || meta.telegramUrl;
+      }
+      if (meta.email) {
+        const em = document.getElementById("contactEmailLink");
+        em.href = `mailto:${meta.email}`;
+        em.textContent = meta.email;
+      }
+      document.getElementById("yrSpan").textContent = String(new Date().getFullYear());
+
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      const bannerHost = document.getElementById("noticeBannerHost");
+      if (notice && notice.active) {
+        const cls = ["warn", "info", "ok", "alert"].includes(notice.level) ? notice.level : "info";
+        bannerHost.innerHTML = `
+          <div class="notice-banner notice-${cls}">
+            <div style="font-size:13px;">
+              <span class="notice-pill">${esc(notice.badge || "NOTICE")}</span>
+              <strong>${esc(notice.title)}</strong>
+              <div style="margin-top:4px; opacity:0.95;">${esc(notice.message)}</div>
+            </div>
+            <div style="font-size:11px; opacity:0.85; white-space:nowrap;">${esc(notice.date || "")}</div>
+          </div>
+        `;
+      }
+
+      const updatesHost = document.getElementById("updatesHost");
+      let currentFilter = "ALL";
+
+      function renderUpdates() {
+        const items = currentFilter === "ALL"
+          ? updates
+          : updates.filter(u => String(u.tag || "").toUpperCase() === currentFilter);
+
+        if (items.length === 0) {
+          updatesHost.innerHTML = `<div class="card" style="color:var(--muted); font-size:13px;">No entries under this filter yet.</div>`;
+          return;
+        }
+
+        updatesHost.innerHTML = items.map(u => {
+          const tag = String(u.tag || "NEWS").toUpperCase();
+          const listHtml = Array.isArray(u.highlights) && u.highlights.length > 0
+            ? `<ul>${u.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`
+            : "";
+          return `
+            <article class="update-item">
+              <div class="update-head">
+                <div>
+                  <span class="tag tag-${esc(tag)}">${esc(tag)}</span>
+                  ${u.version ? `<span style="font-size:11px; color:#93c5fd; margin-left:8px; font-weight:700;">${esc(u.version)}</span>` : ""}
+                </div>
+                <span style="font-size:12px; color:var(--muted);">${esc(u.date || "")}</span>
+              </div>
+              <h3>${esc(u.title)}</h3>
+              <p>${esc(u.summary)}</p>
+              ${listHtml}
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.getAttribute("data-filter") || "ALL";
+          renderUpdates();
+        });
+      });
+
+      renderUpdates();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Track ONLY the public GitHub Pages About Us & Updates site (docs/)
+# Never expose private signing keys, license generators, builds, or source archives here.
+*
+!.gitignore
+!docs/
+!docs/index.html
+!docs/updates-data.js
+!docs/logo.png
