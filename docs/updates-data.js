@@ -2,8 +2,8 @@
 // Save & commit changes — your About Us & Updates page will reflect them automatically.
 
 window.BHUMI_SITE_META = {
-  version: "5.0.0",
-  lastUpdated: "25 Dec 2026",
+  version: "5.0.2",
+  lastUpdated: "26 Dec 2026",
   telegramUrl: "https://t.me/BhumiDeskExpert",
   telegramHandle: "@BhumiDeskExpert",
   email: "ebhumi.arif@gmail.com"

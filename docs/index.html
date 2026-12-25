@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BhumiExpert v5.0 — About Us, News & Feature Updates</title>
+  <title>BhumiExpert v5.0 — About Us, Buy License (₹99/Wk • ₹199/Mo) &amp; Updates</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
@@ -37,7 +37,7 @@
     a:hover { text-decoration: underline; }
 
     .container {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 18px;
     }
@@ -47,7 +47,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -101,8 +101,9 @@
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
-      padding: 9px 15px;
+      padding: 10px 16px;
       border-radius: 9px;
       font-size: 13px;
       font-weight: 700;
@@ -116,6 +117,8 @@
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-green { background: #059669; color: #fff; }
     .btn-green:hover { background: #047857; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber:hover { background: #b45309; }
     .btn-ghost { background: var(--surface-2); color: #e2e8f0; border-color: var(--border); }
     .btn-ghost:hover { background: #334155; }
 
@@ -150,7 +153,7 @@
     /* Hero */
     .hero {
       margin-top: 20px;
-      padding: 34px 28px;
+      padding: 32px 28px;
       border-radius: 16px;
       background: linear-gradient(135deg, #0f172a 0%, #172554 65%, #0c4a6e 100%);
       border: 1px solid #2c3f63;
@@ -171,7 +174,7 @@
 
     .hero h1 {
       margin: 0 0 10px;
-      font-size: 30px;
+      font-size: 29px;
       line-height: 1.25;
       color: #fff;
     }
@@ -203,7 +206,7 @@
     .stat-lbl { font-size: 11px; color: #93c5fd; margin-top: 2px; }
 
     /* Sections */
-    section { margin-top: 28px; }
+    section { margin-top: 30px; }
     .sec-title {
       display: flex;
       justify-content: space-between;
@@ -212,7 +215,7 @@
       gap: 10px;
       margin-bottom: 14px;
     }
-    .sec-title h2 { margin: 0; font-size: 20px; color: #fff; }
+    .sec-title h2 { margin: 0; font-size: 21px; color: #fff; }
     .sec-title span { font-size: 12px; color: var(--muted); }
 
     .card {
@@ -222,6 +225,149 @@
       padding: 20px;
     }
 
+    /* Buy License & QR Checkout */
+    .buy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 840px) { .buy-grid { grid-template-columns: 1fr; } }
+
+    .plan-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 480px) { .plan-cards { grid-template-columns: 1fr; } }
+
+    .plan-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      position: relative;
+      text-align: left;
+    }
+    .plan-card:hover { transform: translateY(-2px); border-color: #475569; }
+    .plan-card.selected {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.11);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+    .plan-badge {
+      position: absolute;
+      top: -9px;
+      right: 10px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #059669;
+      color: #fff;
+    }
+    .plan-price { font-size: 22px; font-weight: 800; color: #fff; }
+    .plan-price small { font-size: 12px; font-weight: 600; color: #93c5fd; }
+    .plan-title { font-size: 12px; font-weight: 700; color: #cbd5e1; margin-top: 2px; }
+    .plan-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .qr-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      border: 2px solid #334155;
+    }
+    .qr-box img {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .qr-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus { border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .order-status {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: none;
+    }
+    .order-status.ok { display: block; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+    .order-status.err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
+
+    /* Bangla Guide */
+    .bn-card {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 58, 138, 0.35));
+      border: 1px solid #2b4570;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .bn-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 820px) { .bn-steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .bn-steps { grid-template-columns: 1fr; } }
+    .bn-step {
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .bn-step-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .bn-step h4 { margin: 0 0 6px; font-size: 14px; color: #fff; }
+    .bn-step p { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.55; }
+
     /* Updates Timeline */
     .filter-row {
       display: flex;
@@ -229,7 +375,6 @@
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
-
     .filter-btn {
       padding: 6px 12px;
       border-radius: 999px;
@@ -240,26 +385,19 @@
       font-weight: 600;
       cursor: pointer;
     }
-
     .filter-btn.active {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
     }
 
-    .updates-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    .updates-list { display: flex; flex-direction: column; gap: 14px; }
     .update-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
     }
-
     .update-head {
       display: flex;
       justify-content: space-between;
@@ -268,7 +406,6 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-
     .tag {
       font-size: 10px;
       font-weight: 800;
@@ -276,7 +413,6 @@
       border-radius: 999px;
       letter-spacing: 0.4px;
     }
-
     .tag-FEATURE { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
     .tag-FIX { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
     .tag-NEWS { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
@@ -287,7 +423,6 @@
     .update-item ul { margin: 0; padding-left: 18px; font-size: 13px; color: #94a3b8; }
     .update-item li { margin-bottom: 4px; }
 
-    /* Features / About Grid */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -335,10 +470,11 @@
         </div>
       </div>
       <nav class="nav-links">
-        <a href="#about">About Us</a>
+        <a href="#buy-license" style="color:#34d399;">Buy License (₹99 / ₹199)</a>
+        <a href="#bangla-guide">বাংলা গাইড</a>
         <a href="#updates">News &amp; Updates</a>
-        <a href="#platforms">Platforms</a>
-        <a href="#contact">Support &amp; License</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Support</a>
       </nav>
     </div>
   </header>
@@ -347,18 +483,20 @@
     <div id="noticeBannerHost"></div>
 
     <section class="hero">
-      <span class="hero-badge" id="heroVersionBadge">Official Info Hub • v5.0.0 Progressive</span>
+      <span class="hero-badge" id="heroVersionBadge">Official Info &amp; License Hub • v5.0 Progressive</span>
       <h1>Built for Fast, Accurate West Bengal Land Portal Workflows</h1>
       <p>
         BhumiExpert is a productivity companion for advocates, deed writers, cyber cafes, and property
-        consultants working daily on BanglarBhumi and WB Registration — engineered for speed,
-        offline West Bengal district/mouza lookup, clean A4 ROR &amp; Query prints, and reliable login sessions.
+        consultants working daily on BanglarBhumi and WB Registration — with a 1-Hour Free Trial,
+        affordable weekly/monthly PRO plans, offline All-West Bengal Excel Bulk Mutation, and Login/OTP compatibility fixes.
       </p>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-green" href="#buy-license">💳 Buy PRO Key (₹99/Wk • ₹199/Mo)</a>
+        <a class="btn btn-amber" href="#bangla-guide">📖 কীভাবে লাইসেন্স নেবেন (বাংলায়)</a>
         <a id="ctaTelegram" class="btn btn-primary" href="https://t.me/BhumiDeskExpert" target="_blank" rel="noopener">
-          Telegram Channel / Support
+          Telegram Support
         </a>
-        <a class="btn btn-ghost" href="#updates">View Latest Updates &amp; Notices</a>
+        <a class="btn btn-ghost" href="#updates">Latest Updates</a>
       </div>
 
       <div class="stats-grid">
@@ -371,12 +509,137 @@
           <div class="stat-lbl">Embedded West Bengal Mouzas</div>
         </div>
         <div class="stat-card">
-          <div class="stat-val">17 Tools</div>
-          <div class="stat-lbl">BanglarBhumi + WBReg Automation</div>
+          <div class="stat-val">₹99 / ₹199</div>
+          <div class="stat-lbl">Weekly &amp; Monthly PRO Plans</div>
         </div>
         <div class="stat-card">
-          <div class="stat-val">PC &amp; Mobile</div>
-          <div class="stat-lbl">Chrome, Edge, Firefox &amp; Android</div>
+          <div class="stat-val">1H Free Trial</div>
+          <div class="stat-lbl">Test Before You Subscribe</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUY LICENSE & QR SECTION -->
+    <section id="buy-license">
+      <div class="sec-title">
+        <h2>💳 Buy PRO License (Semi-Auto Instant Verification)</h2>
+        <span>Pay via UPI QR ➜ Fill Your Details ➜ Send on Telegram / Email</span>
+      </div>
+
+      <div class="buy-grid">
+        <div class="card">
+          <h3 style="margin:0 0 12px; font-size:15px; color:#fff;">1. Choose Plan &amp; Scan Payment QR</h3>
+          <div class="plan-cards">
+            <button type="button" class="plan-card selected" data-plan="WEEKLY" data-price="99" data-days="7" data-label="PRO Weekly (₹99 / 7 Days)">
+              <div class="plan-price">₹99 <small>/ Week</small></div>
+              <div class="plan-title">7 Days PRO License</div>
+              <div class="plan-sub">All 17 Tools + Login/OTP Fix</div>
+            </button>
+            <button type="button" class="plan-card" data-plan="MONTHLY" data-price="199" data-days="30" data-label="PRO Monthly (₹199 / 30 Days)">
+              <span class="plan-badge">BEST VALUE</span>
+              <div class="plan-price">₹199 <small>/ Month</small></div>
+              <div class="plan-title">30 Days PRO License</div>
+              <div class="plan-sub">All 17 Tools + Login/OTP Fix</div>
+            </button>
+          </div>
+
+          <div class="qr-box">
+            <img src="payment-qr.png" alt="Paytm / UPI Payment QR Code" />
+            <div class="qr-caption" id="qrAmountPrompt">Scan &amp; Pay <strong>₹99</strong> using Paytm, PhonePe, GPay or any UPI app</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 12px; font-size:15px; color:#fff;">2. Enter Customer &amp; Device Details</h3>
+          <form id="orderForm" onsubmit="return false;">
+            <div class="row-2">
+              <div class="field">
+                <label for="buyerName">Full Name *</label>
+                <input type="text" id="buyerName" placeholder="e.g., Sk Md Arif" required />
+              </div>
+              <div class="field">
+                <label for="buyerPhone">Phone / WhatsApp No *</label>
+                <input type="tel" id="buyerPhone" placeholder="10-digit mobile no" maxlength="15" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="buyerAddress">Full Address * (Vill / Town, PO, PS, District, PIN)</label>
+              <textarea id="buyerAddress" rows="2" placeholder="Enter your full address..." required></textarea>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="buyerPlanSelect">Selected Plan</label>
+                <select id="buyerPlanSelect">
+                  <option value="WEEKLY|99|7">₹99 / Week (7 Days PRO)</option>
+                  <option value="MONTHLY|199|30">₹199 / Month (30 Days PRO)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="buyerDeviceId">Device ID * (Copy from Extension ➜ License tab)</label>
+                <input type="text" id="buyerDeviceId" placeholder="BDX-A1B2C3D4" autocomplete="off" style="font-family:Consolas,monospace; text-transform:uppercase;" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="buyerUtr">UPI Transaction / UTR No (after paying QR)</label>
+              <input type="text" id="buyerUtr" placeholder="e.g., 436128901234 (or attach screenshot on Telegram)" />
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" id="sendOrderTgBtn" class="btn btn-green" style="flex:1;">📲 Send Order on Telegram ↗</button>
+              <button type="button" id="copyOrderBtn" class="btn btn-ghost">📋 Copy Order</button>
+              <button type="button" id="sendOrderEmailBtn" class="btn btn-primary">✉️ Email</button>
+            </div>
+            <div id="orderStatusBox" class="order-status"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- BANGLA HOW TO GET LICENSE GUIDE -->
+      <div id="bangla-guide" class="bn-card">
+        <div class="sec-title" style="margin-bottom:6px;">
+          <h2>📖 কীভাবে লাইসেন্স নেবেন? (বাংলা গাইড)</h2>
+          <span style="color:#93c5fd;">মাত্র ২ মিনিটে অ্যাক্টিভেশন</span>
+        </div>
+        <p style="margin:0; font-size:13px; color:#cbd5e1;">
+          BhumiExpert লাইসেন্স নিতে নিচের ৪টি সহজ ধাপ অনুসরণ করুন (আগে এক্সটেনশন থেকে <strong>Start 1-Hour Free Trial</strong> করে সম্পূর্ণ ফ্রিতে টেস্টও করতে পারবেন):
+        </p>
+
+        <div class="bn-steps">
+          <div class="bn-step">
+            <span class="bn-step-num">ধাপ ১</span>
+            <h4>Device ID কপি করুন</h4>
+            <p>
+              Chrome, Edge বা Firefox-এ BhumiExpert এক্সটেনশন খুলুন ➜ <strong>License</strong> ট্যাবে যান ➜
+              <strong>Copy Device ID</strong> বাটনে ক্লিক করে আপনার <code>BDX-XXXXXXXX</code> কোডটি কপি করুন।
+            </p>
+          </div>
+          <div class="bn-step">
+            <span class="bn-step-num">ধাপ ২</span>
+            <h4>প্ল্যান বেছে QR-এ পেমেন্ট করুন</h4>
+            <p>
+              উপরের প্ল্যান থেকে <strong>₹৯৯ (১ সপ্তাহ / ৭ দিন)</strong> অথবা <strong>₹১৯৯ (১ মাস / ৩০ দিন)</strong> বেছে নিন
+              এবং Paytm / PhonePe / Google Pay দিয়ে উপরের <strong>QR Code</strong> স্ক্যান করে পেমেন্ট করুন।
+            </p>
+          </div>
+          <div class="bn-step">
+            <span class="bn-step-num">ধাপ ৩</span>
+            <h4>তথ্য ও স্ক্রিনশট পাঠান</h4>
+            <p>
+              উপরের ফর্মে আপনার <strong>নাম, সম্পূর্ণ ঠিকানা, ফোন নম্বর, Device ID এবং UTR নম্বর</strong> লিখে
+              <strong>Send Order on Telegram</strong> বাটনে ক্লিক করে পেমেন্ট স্ক্রিনশট সহ <code>@BhumiDeskExpert</code>-এ পাঠান।
+            </p>
+          </div>
+          <div class="bn-step">
+            <span class="bn-step-num">ধাপ ৪</span>
+            <h4>লাইসেন্স অ্যাক্টিভ করুন</h4>
+            <p>
+              পেমেন্ট যাচাই হওয়ার সাথে সাথেই আপনাকে <code>BDEX2-...</code> লাইসেন্স কী পাঠানো হবে।
+              এক্সটেনশনের <strong>Activate License Key</strong> বক্সে বসিয়ে <strong>Activate</strong> করলেই কাজ শুরু!
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -436,7 +699,7 @@
       <div class="grid-3">
         <div class="mini-card">
           <h3>PC Chromium (.ZIP)</h3>
-          <p>Google Chrome &amp; Microsoft Edge Desktop build with fixed 440×550 workspace UI and full Login/OTP &amp; Bulk Excel automation.</p>
+          <p>Google Chrome &amp; Microsoft Edge Desktop build with fixed 440×550 workspace UI, 1H Free Trial, and All-WB Excel automation.</p>
         </div>
         <div class="mini-card">
           <h3>PC Firefox (.XPI / .ZIP)</h3>
@@ -451,14 +714,14 @@
 
     <section id="contact">
       <div class="sec-title">
-        <h2>License Activation, Support &amp; Disclaimer</h2>
+        <h2>Support &amp; Disclaimer</h2>
       </div>
       <div class="contact-grid">
         <div class="card">
-          <h3 style="margin:0 0 8px; color:#fff;">Contact &amp; License Activation</h3>
+          <h3 style="margin:0 0 8px; color:#fff;">Direct Support</h3>
           <p style="margin:0 0 12px; font-size:13px; color:#cbd5e1;">
             Open the BhumiExpert extension popup ➜ <strong>License</strong> tab, copy your <code>BDX-XXXXXXXX</code> Device ID,
-            and message us for activation or support:
+            and message us anytime:
           </p>
           <p style="margin:0 0 6px; font-size:13px;">
             <strong>Telegram:</strong> <a id="contactTgLink" href="https://t.me/BhumiDeskExpert" target="_blank" rel="noopener">@BhumiDeskExpert</a>
@@ -473,7 +736,7 @@
           <p style="margin:0; font-size:12px; color:#fde68a;">
             BhumiExpert is an independent browser productivity tool and is not affiliated with the Government of West Bengal.
             Features depend on official BanglarBhumi (<code>banglarbhumi.gov.in</code>) and WB Registration (<code>wbregistration.gov.in</code>)
-            portal uptime and structure.
+            portal uptime and structure. Licenses are non-refundable once issued.
           </p>
         </div>
       </div>
@@ -495,7 +758,7 @@
       const updates = Array.isArray(window.BHUMI_UPDATES) ? window.BHUMI_UPDATES : [];
 
       if (meta.version) {
-        document.getElementById("heroVersionBadge").textContent = `Official Info Hub • v${meta.version} Progressive`;
+        document.getElementById("heroVersionBadge").textContent = `Official Info & License Hub • v${meta.version} Progressive`;
       }
       if (meta.lastUpdated) {
         document.getElementById("lastUpdatedMeta").textContent = `Last updated: ${meta.lastUpdated}`;
@@ -521,6 +784,113 @@
           .replace(/"/g, "&quot;");
       }
 
+      // Plan cards & semi-auto order builder
+      const planCardEls = document.querySelectorAll(".plan-card");
+      const buyerPlanSelect = document.getElementById("buyerPlanSelect");
+      const qrAmountPrompt = document.getElementById("qrAmountPrompt");
+      const orderStatusBox = document.getElementById("orderStatusBox");
+
+      function selectPlanCode(code) {
+        const isMonthly = code === "MONTHLY";
+        planCardEls.forEach(c => {
+          c.classList.toggle("selected", c.getAttribute("data-plan") === (isMonthly ? "MONTHLY" : "WEEKLY"));
+        });
+        if (buyerPlanSelect) {
+          buyerPlanSelect.value = isMonthly ? "MONTHLY|199|30" : "WEEKLY|99|7";
+        }
+        if (qrAmountPrompt) {
+          qrAmountPrompt.innerHTML = isMonthly
+            ? "Scan &amp; Pay <strong>₹199 (30 Days PRO)</strong> using Paytm, PhonePe, GPay or any UPI app"
+            : "Scan &amp; Pay <strong>₹99 (7 Days PRO)</strong> using Paytm, PhonePe, GPay or any UPI app";
+        }
+      }
+
+      planCardEls.forEach(card => {
+        card.addEventListener("click", () => {
+          selectPlanCode(card.getAttribute("data-plan") || "WEEKLY");
+        });
+      });
+
+      if (buyerPlanSelect) {
+        buyerPlanSelect.addEventListener("change", () => {
+          selectPlanCode(buyerPlanSelect.value.startsWith("MONTHLY") ? "MONTHLY" : "WEEKLY");
+        });
+      }
+
+      function showOrderStatus(cls, msg) {
+        if (!orderStatusBox) return;
+        orderStatusBox.className = `order-status ${cls}`;
+        orderStatusBox.textContent = msg;
+      }
+
+      function buildValidatedOrderText() {
+        const name = document.getElementById("buyerName").value.trim();
+        const phone = document.getElementById("buyerPhone").value.trim();
+        const address = document.getElementById("buyerAddress").value.trim();
+        const deviceId = document.getElementById("buyerDeviceId").value.trim().toUpperCase();
+        const utr = document.getElementById("buyerUtr").value.trim();
+        const [planKey, price, days] = (buyerPlanSelect.value || "WEEKLY|99|7").split("|");
+
+        if (!name) throw new Error("Please enter your Full Name.");
+        if (!phone || phone.replace(/\D/g, "").length < 10) {
+          throw new Error("Please enter a valid 10-digit Phone / WhatsApp Number.");
+        }
+        if (!address || address.length < 5) throw new Error("Please enter your Full Address.");
+        if (!/^BDX-[A-F0-9]{8}$/.test(deviceId)) {
+          throw new Error("Please enter a valid Device ID (format: BDX-XXXXXXXX from extension License tab).");
+        }
+
+        const planName = planKey === "MONTHLY" ? "PRO Monthly (₹199 / 30 Days)" : "PRO Weekly (₹99 / 7 Days)";
+        return [
+          "BHUMIEXPERT-ORDER",
+          `Name: ${name}`,
+          `Phone: ${phone}`,
+          `Address: ${address.replace(/\s+/g, " ")}`,
+          `Plan: ${planName}`,
+          `Amount: ₹${price}`,
+          `Days: ${days}`,
+          `Device ID: ${deviceId}`,
+          `UTR / Ref: ${utr || "Screenshot attached"}`
+        ].join("\n");
+      }
+
+      document.getElementById("sendOrderTgBtn")?.addEventListener("click", async () => {
+        try {
+          const text = buildValidatedOrderText();
+          try { await navigator.clipboard.writeText(text); } catch {}
+          const tgHandle = String(meta.telegramHandle || "@BhumiDeskExpert").replace(/^@/, "");
+          const url = `https://t.me/${tgHandle}?text=${encodeURIComponent(text)}`;
+          showOrderStatus("ok", "Order message copied & opening Telegram (@BhumiDeskExpert) — please attach your payment screenshot too!");
+          window.open(url, "_blank", "noopener");
+        } catch (err) {
+          showOrderStatus("err", err.message);
+        }
+      });
+
+      document.getElementById("copyOrderBtn")?.addEventListener("click", async () => {
+        try {
+          const text = buildValidatedOrderText();
+          await navigator.clipboard.writeText(text);
+          showOrderStatus("ok", "Order details copied! Paste in Telegram (@BhumiDeskExpert) with your payment screenshot.");
+        } catch (err) {
+          showOrderStatus("err", err.message);
+        }
+      });
+
+      document.getElementById("sendOrderEmailBtn")?.addEventListener("click", () => {
+        try {
+          const text = buildValidatedOrderText();
+          const email = meta.email || "ebhumi.arif@gmail.com";
+          const subject = encodeURIComponent("BhumiExpert License Order & Payment Proof");
+          const body = encodeURIComponent(text);
+          showOrderStatus("ok", `Opening email to ${email} — please attach your payment screenshot!`);
+          window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        } catch (err) {
+          showOrderStatus("err", err.message);
+        }
+      });
+
+      // Notice Banner & Updates Timeline
       const bannerHost = document.getElementById("noticeBannerHost");
       if (notice && notice.active) {
         const cls = ["warn", "info", "ok", "alert"].includes(notice.level) ? notice.level : "info";
