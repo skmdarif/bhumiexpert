@@ -33,8 +33,7 @@ window.BHUMI_UPDATES = [
       "Includes 1-Hour Free Trial (single-use per PC/profile with clock-tamper & hardware lock) before purchasing PRO ₹99/Wk or ₹199/Mo",
       "Live Chatbot Dock on BanglarBhumi: Real-time Server Speed card + 30-Min OTP Gateway Success Rate (%) right below it (free for all users, zero portal slowdown, passive zero-PII HTTP checks)",
       "2-Way Telegram Live Support Chatbot (9:00 AM – 2:00 AM) via @BhumiSetu_bot with 'Other' ticket category & in-browser support replies for active BDEX3 license holders",
-      "New ECDSA P-256 License Engine (BDEX3-... keys & BDO3-... Cloud Calendar Date Sync): Update or fix customer expiry dates from CRM without re-entering keys + 1-Click Master Pause/Resume toggle",
-      "Hidden PC-only Response Inspector (Alt+Shift+R / Ctrl+Alt+R) to inspect raw portal JSON responses cleanly without opening DevTools"
+      "New ECDSA P-256 License Engine (BDEX3-... keys & BDO3-... Cloud Calendar Date Sync): Update or fix customer expiry dates from CRM without re-entering keys + 1-Click Master Pause/Resume toggle"
     ]
   },
   {
