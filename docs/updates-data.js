@@ -1,30 +1,44 @@
-// Edit ONLY this file on GitHub (click the pencil icon) to post live News, Notices & Feature Updates!
-// Save & commit changes — your About Us & Updates page will reflect them automatically.
+// BhumiDesk Expert v5.0.3 (PC Chromium Only) — Live News, Notices & Feature Updates
 
 window.BHUMI_SITE_META = {
-  version: "5.0.2",
-  lastUpdated: "26 Dec 2026",
-  telegramUrl: "https://t.me/BhumiDeskExpert",
-  telegramHandle: "@BhumiDeskExpert",
-  email: "ebhumi.arif@gmail.com"
+  version: "5.0.3 (PC Chromium)",
+  lastUpdated: "28 Dec 2026",
+  telegramUrl: "https://t.me/BhumiSetu_bot",
+  telegramHandle: "@BhumiSetu_bot",
+  email: "ebhumi.arif@gmail.com",
+  supportHours: "9:00 AM – 2:00 AM (সকাল ৯:০০ – রাত ২:০০)"
 };
 
-// Top Urgent Notice Banner (set active: false to hide banner)
+// Top Urgent Notice Banner
 window.BHUMI_NOTICE_BANNER = {
   active: true,
-  level: "warn", // "info" (blue), "warn" (amber), "ok" (green), "alert" (red)
-  badge: "PORTAL NOTICE",
-  title: "BanglarBhumi Server Maintenance / Login Notice",
+  level: "info",
+  badge: "v5.0.3 PC CHROMIUM",
+  title: "BhumiDesk Expert v5.0.3 Released — Live Chatbot, OTP Gateway Monitor & New BDEX3 License",
   message:
-    "If banglarbhumi.gov.in is temporarily down or showing server errors, use the Offline All-WB Bulk Mutation Excel Template to prepare applications offline — all 23 Districts, 349 Blocks, 258 ROs & 43,071 Mouzas work 100% offline.",
-  date: "25 Dec 2026"
+    "PC Chrome ও Edge ব্যবহারকারীদের জন্য নতুন v5.0.3: পোর্টালে ফ্রি-তেই লাইভ Server Speed + 30-Min OTP Gateway Monitor (পোর্টাল স্লো হয় না), সকাল ৯টা–রাত ২টা ২-ওয়ে টেলিগ্রাম চ্যাটবট, এবং নতুন BDEX3- লাইসেন্স + ক্যালেন্ডার ক্লাউড ডেট সিঙ্ক যুক্ত হয়েছে।",
+  date: "28 Dec 2026"
 };
 
-// News & Feature Updates (keep newest at the top)
+// News & Feature Updates (newest first)
 window.BHUMI_UPDATES = [
   {
+    date: "28 Dec 2026",
+    tag: "FEATURE",
+    version: "v5.0.3",
+    title: "Live Chatbot Status (Server Speed + 30-Min OTP Gateway Monitor) & New BDEX3 License",
+    summary:
+      "Upgraded solely for PC Chromium (Chrome & Edge) with BhumiSetu-grade ECDSA licensing, live calendar expiry sync, and real-time BanglarBhumi chatbot telemetry.",
+    highlights: [
+      "Live Chatbot Dock on BanglarBhumi: Real-time Server Speed card + 30-Min OTP Gateway Success Rate (%) right below it (free for all users, zero portal slowdown, passive zero-PII HTTP checks)",
+      "2-Way Telegram Live Support Chatbot (9:00 AM – 2:00 AM) via @BhumiSetu_bot with 'Other' ticket category & in-browser support replies for active license holders",
+      "New ECDSA P-256 License Engine (BDEX3-... keys & BDO3-... Cloud Calendar Date Sync): Update or fix customer expiry dates from CRM without re-entering keys + 1-Click Master Pause/Resume toggle",
+      "Hidden PC-only Response Inspector (Alt+Shift+R / Ctrl+Alt+R) to inspect raw portal JSON responses cleanly without opening DevTools"
+    ]
+  },
+  {
     date: "25 Dec 2026",
-    tag: "FEATURE", // "FEATURE" | "FIX" | "NEWS" | "NOTICE"
+    tag: "FEATURE",
     version: "v5.0.0",
     title: "All-West Bengal Offline Bulk Mutation + 2026/2027 Case Year Selector",
     summary:
@@ -32,34 +46,20 @@ window.BHUMI_UPDATES = [
     highlights: [
       "Embedded 23 Districts, 349 Blocks, 258 ROs & 43,071 Mouzas offline inside Excel Bulk importer",
       "Added live Case Year [2026 / 2027] checkbox selector on Mutation, Conversion & Warish Status pages",
-      "Separated Excel Lists columns with clean spacing so no dropdown ranges overlap",
-      "Built separate Final builds for PC Chromium, PC Firefox & Android Edge Canary (CRX3)"
+      "Separated Excel Lists columns with clean spacing so no dropdown ranges overlap"
     ]
   },
   {
     date: "20 Dec 2026",
     tag: "FIX",
-    version: "v5.0.0",
+    version: "v5.0.2",
     title: "BanglarBhumi Live Login & SMS OTP Fix",
     summary:
       "Resolved browser login & OTP rejection errors caused by portal Clear-Site-Data headers and form encoding behavior.",
     highlights: [
       "Strips conflicting Clear-Site-Data headers cleanly for active licensed sessions",
       "Converts portal login/OTP POST requests cleanly to multipart/form-data",
-      "Works across Desktop Chrome/Edge, Desktop Firefox & Android Edge Canary"
-    ]
-  },
-  {
-    date: "13 Dec 2026",
-    tag: "FEATURE",
-    version: "v5.0.0",
-    title: "Excel Bulk Mutation Importer + WBReg Deed OCR & Auto-Fill",
-    summary:
-      "Fill hundreds of Mutation applications from a single offline Excel workbook with multi-seller support and automatic Tab switching.",
-    highlights: [
-      "1-Click Template Generator (.xlsx) + Queue persistence across Portal Logout/Login",
-      "Dedicated Add Sellers Only button with confirmation wait toggle",
-      "WBReg Deed OCR, Cross-Profile Transferor/Applicant Copy-Paste & A4 Print Engine"
+      "Also includes WBReg Deed OCR & Market Value A4 Printing for Desktop Chromium"
     ]
   }
 ];
