@@ -308,8 +308,33 @@
 
     .hero-actions {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-actions-primary,
+    .hero-actions-secondary {
+      display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-pill {
+      padding: 8px 14px;
+      font-size: 12.5px;
+      border-radius: 999px;
+    }
+
+    .btn-bhumisetu {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-bhumisetu:hover {
+      background: rgba(56, 189, 248, 0.24);
+      color: #fff;
     }
 
     .stats-grid {
@@ -881,13 +906,17 @@
         <code>updater.exe</code>.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-green" id="heroUpdaterBtn" href="https://skmdarif.github.io/bhumiexpert/updater.exe">⬇
-          Download updater.exe (Install / Update)</a>
-        <a class="btn btn-primary" href="#buy-license">💳 Buy PRO Key (₹99/Wk • ₹199/Mo)</a>
-        <a class="btn btn-amber" href="#bangla-guide">📖 বাংলা গাইড</a>
-        <a id="ctaTelegram" class="btn btn-ghost" href="https://t.me/BhumiSetu_bot" target="_blank" rel="noopener">🤖
-          @BhumiSetu_bot</a>
-        <a class="btn btn-ghost" href="https://skmdarif.github.io/BhumiSetu/" target="_blank" rel="noopener" style="border-color:rgba(56,189,248,0.45); color:#7dd3fc;">🌉 BhumiSetu ↗</a>
+        <div class="hero-actions-primary">
+          <a class="btn btn-green" id="heroUpdaterBtn" href="https://skmdarif.github.io/bhumiexpert/updater.exe">⬇
+            Download updater.exe (Install / Update)</a>
+          <a class="btn btn-primary" href="#buy-license">💳 Buy PRO Key (₹99/Wk • ₹199/Mo)</a>
+        </div>
+        <div class="hero-actions-secondary">
+          <a class="btn btn-amber btn-pill" href="#bangla-guide">📖 বাংলা গাইড</a>
+          <a id="ctaTelegram" class="btn btn-ghost btn-pill" href="https://t.me/BhumiSetu_bot" target="_blank" rel="noopener">🤖
+            @BhumiSetu_bot</a>
+          <a class="btn btn-bhumisetu btn-pill" href="https://skmdarif.github.io/BhumiSetu/" target="_blank" rel="noopener">🌉 BhumiSetu ↗</a>
+        </div>
       </div>
 
       <div class="stats-grid">
