@@ -3,9 +3,9 @@
 window.BHUMI_SITE_META = {
   version: "5.0.6 (PC Chromium)",
   lastUpdated: "02 Jan 2027",
-  // Paste your YouTube channel or tutorial URL here when ready (e.g. "https://youtube.com/@...")
-  youtubeUrl: "",
-  youtubeLabel: "YouTube Tutorials & Updates",
+  // YouTube channel / tutorial URL
+  youtubeUrl: "https://www.youtube.com/@eBhumi",
+  youtubeLabel: "YouTube (@eBhumi)",
   telegramUrl: "https://t.me/BhumiSetu_bot",
   telegramHandle: "@BhumiSetu_bot",
   telegramSupportUrl: "https://t.me/BhumiExpertSupport",
