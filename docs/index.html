@@ -4,27 +4,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BhumiDesk Expert v5.0.4 — BanglarBhumi &amp; DRSR / e-Nathikaran Suite (PC Chrome &amp; Edge)</title>
+  <title>BhumiDesk Expert v5.0.6 — Before Buy, News, Guides &amp; License</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
-      --bg: #070b14;
-      --bg-glow: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
-        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.12), transparent 36%),
-        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.08), transparent 45%);
-      --surface: rgba(15, 23, 42, 0.78);
+      --bg: #060a13;
+      --bg-glow: radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.13), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(59, 130, 246, 0.08), transparent 45%);
+      --surface: rgba(15, 23, 42, 0.82);
       --surface-solid: #0f172a;
       --surface-2: #1e293b;
       --border: rgba(148, 163, 184, 0.18);
-      --border-strong: rgba(56, 189, 248, 0.38);
+      --border-strong: rgba(56, 189, 248, 0.4);
       --text: #f8fafc;
       --muted: #94a3b8;
+      --soft: #cbd5e1;
       --accent: #3b82f6;
-      --accent-hover: #2563eb;
       --cyan: #38bdf8;
       --green: #10b981;
       --amber: #f59e0b;
       --red: #ef4444;
+      --purple: #a855f7;
       --radius: 16px;
     }
 
@@ -38,13 +39,15 @@
 
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans Bengali", sans-serif;
       background-color: var(--bg);
       background-image: var(--bg-glow);
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
     a {
@@ -67,18 +70,34 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
+      width: 100%;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Navbar */
+    @media (max-width: 520px) {
+      .container {
+        padding: 0 12px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .hero-compact {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Header */
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 60;
-      background: rgba(7, 11, 20, 0.86);
-      backdrop-filter: blur(14px);
+      z-index: 80;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      background: rgba(6, 10, 19, 0.9);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -87,7 +106,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 12px 0;
+      padding: 12px 0 10px;
       flex-wrap: wrap;
     }
 
@@ -110,6 +129,20 @@
       font-weight: 800;
       color: #fff;
       letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .ver-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
     }
 
     .brand-sub {
@@ -118,33 +151,143 @@
       font-weight: 600;
     }
 
-    .nav-links {
+    .header-actions {
       display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
       align-items: center;
-      font-size: 13px;
-      font-weight: 600;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .nav-links a {
-      color: #cbd5e1;
-      transition: color 0.15s;
-    }
-
-    .nav-links a:hover {
-      color: #fff;
-      text-decoration: none;
-    }
-
-    .nav-cta {
-      padding: 7px 14px;
+    .pill-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
       border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.72);
+      color: #e2e8f0;
+    }
+
+    .pill-mini.green {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .pill-mini.amber {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+
+    /* Tabs Bar */
+    .tab-bar-wrap {
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 8px 0 10px;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #fff;
+      background: rgba(30, 41, 59, 0.92);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.92), rgba(14, 165, 233, 0.85));
+      border-color: rgba(125, 211, 252, 0.65);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-btn.tab-buy.active {
       background: linear-gradient(135deg, #059669, #10b981);
-      color: #fff !important;
+      border-color: rgba(110, 231, 183, 0.7);
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    .tab-btn.tab-warn.active {
+      background: linear-gradient(135deg, #b45309, #d97706);
+      border-color: rgba(253, 230, 138, 0.65);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.28);
+    }
+
+    .tab-btn .star-dot {
+      color: #fbbf24;
+      font-weight: 900;
+      margin-left: 1px;
+    }
+
+    .tab-btn.active .star-dot {
+      color: #fef08a;
+    }
+
+    .tab-btn .soon-chip {
+      font-size: 9.5px;
       font-weight: 800;
-      font-size: 12.5px;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      letter-spacing: 0.3px;
+    }
+
+    .tab-btn.active .soon-chip {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #fff;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: panelFade 0.22s ease;
+      padding-top: 22px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Buttons */
@@ -159,6 +302,7 @@
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
+      font-family: inherit;
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
@@ -170,7 +314,7 @@
     .btn-primary {
       background: linear-gradient(135deg, #2563eb, #3b82f6);
       color: #fff;
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.28);
     }
 
     .btn-green {
@@ -182,7 +326,13 @@
     .btn-amber {
       background: linear-gradient(135deg, #b45309, #d97706);
       color: #fff;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.26);
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #b91c1c, #dc2626);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.24);
     }
 
     .btn-ghost {
@@ -195,10 +345,16 @@
       background: #334155;
     }
 
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+
     /* Notice Banner */
     .notice-banner {
-      margin-top: 18px;
-      padding: 14px 18px;
+      margin-top: 16px;
+      padding: 13px 16px;
       border-radius: 14px;
       display: flex;
       gap: 12px;
@@ -206,6 +362,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       backdrop-filter: blur(8px);
+      overflow-wrap: anywhere;
     }
 
     .notice-warn {
@@ -238,144 +395,14 @@
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.25);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(245, 158, 11, 0.25);
+      color: #fef08a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
       letter-spacing: 0.5px;
       margin-right: 6px;
     }
 
-    /* Hero */
-    .hero {
-      margin-top: 20px;
-      padding: 38px 32px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(23, 37, 84, 0.88) 55%, rgba(6, 78, 59, 0.6) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-top-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.42);
-    }
-
-    .hero-badge.cyan {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.35);
-    }
-
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(26px, 4vw, 38px);
-      line-height: 1.18;
-      font-weight: 900;
-      letter-spacing: -0.4px;
-      color: #fff;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, #38bdf8, #34d399);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      margin: 0 0 22px;
-      max-width: 790px;
-      color: #cbd5e1;
-      font-size: 15.5px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .hero-actions-primary,
-    .hero-actions-secondary {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .btn-pill {
-      padding: 8px 14px;
-      font-size: 12.5px;
-      border-radius: 999px;
-    }
-
-    .btn-bhumisetu {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-
-    .btn-bhumisetu:hover {
-      background: rgba(56, 189, 248, 0.24);
-      color: #fff;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 26px;
-    }
-
-    @media (max-width: 820px) {
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .stat-card {
-      background: rgba(7, 11, 20, 0.58);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 14px 16px;
-      backdrop-filter: blur(8px);
-    }
-
-    .stat-val {
-      font-size: 19px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .stat-lbl {
-      font-size: 11.5px;
-      color: #7dd3fc;
-      margin-top: 2px;
-      font-weight: 600;
-    }
-
-    /* Sections */
-    section {
-      margin-top: 38px;
-    }
-
+    /* Section Header & Cards */
     .sec-title {
       display: flex;
       justify-content: space-between;
@@ -387,10 +414,10 @@
 
     .sec-title h2 {
       margin: 0;
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 800;
       color: #fff;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.25px;
     }
 
     .sec-title span {
@@ -406,7 +433,223 @@
       backdrop-filter: blur(10px);
     }
 
-    /* Built For Audience Grid */
+    /* Compact Hero inside Tab 1 */
+    .hero-compact {
+      padding: 26px 26px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(23, 37, 84, 0.88) 55%, rgba(6, 78, 59, 0.58) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+      margin-bottom: 20px;
+    }
+
+    .hero-compact h1 {
+      margin: 0 0 8px;
+      font-size: clamp(23px, 3.6vw, 33px);
+      line-height: 1.2;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .hero-compact h1 span {
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-compact p {
+      margin: 0 0 16px;
+      color: var(--soft);
+      font-size: 14.5px;
+      max-width: 820px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Warning Grid (Tab 1) */
+    .warn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .warn-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .warn-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 14px;
+      padding: 18px 20px;
+      position: relative;
+    }
+
+    .warn-card.red {
+      border-left-color: var(--red);
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.16), rgba(15, 23, 42, 0.86));
+    }
+
+    .warn-card.cyan {
+      border-left-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(12, 74, 110, 0.2), rgba(15, 23, 42, 0.86));
+    }
+
+    .warn-card.green {
+      border-left-color: var(--green);
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.22), rgba(15, 23, 42, 0.86));
+    }
+
+    .warn-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .warn-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .warn-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: rgba(245, 158, 11, 0.16);
+      flex: 0 0 auto;
+    }
+
+    .warn-card.red .warn-ico {
+      background: rgba(239, 68, 68, 0.18);
+    }
+
+    .warn-card.cyan .warn-ico {
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .warn-card.green .warn-ico {
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    .warn-card h3 {
+      margin: 0;
+      font-size: 15.5px;
+      color: #fff;
+    }
+
+    .warn-card p,
+    .warn-card li {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: var(--soft);
+    }
+
+    .warn-card ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .quota-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 680px) {
+      .quota-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quota-box {
+      background: rgba(6, 10, 19, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 11px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .quota-val {
+      font-size: 21px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .quota-val.amber {
+      color: #fbbf24;
+    }
+
+    .quota-val.green {
+      color: #34d399;
+    }
+
+    .quota-val.cyan {
+      color: #38bdf8;
+    }
+
+    .quota-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .bn-note {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(6, 10, 19, 0.55);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      font-size: 12.5px;
+      color: #fde68a;
+    }
+
+    .daily-check-box {
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .daily-check-box strong {
+      color: #fef08a;
+    }
+
+    .star-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.26);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 900;
+      margin-right: 6px;
+    }
+
+    /* Audience Grid (Tab 2) */
     .audience-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -439,22 +682,30 @@
     }
 
     .aud-ico {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 21px;
       margin-bottom: 10px;
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.28);
     }
 
     .aud-card h3 {
-      margin: 0 0 5px;
+      margin: 0 0 3px;
       font-size: 15.5px;
       color: #fff;
+    }
+
+    .aud-bn {
+      font-size: 11.5px;
+      color: #7dd3fc;
+      font-weight: 600;
+      margin-bottom: 7px;
+      display: block;
     }
 
     .aud-card p {
@@ -464,17 +715,362 @@
       line-height: 1.5;
     }
 
-    /* Buy License & QR Checkout */
-    .buy-grid {
+    .stats-grid {
       display: grid;
-      grid-template-columns: 1fr 1.18fr;
-      gap: 18px;
-      align-items: start;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .stat-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-lbl {
+      font-size: 11.5px;
+      color: #7dd3fc;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Tab 3: News, Support & Leaves */
+    .status-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .status-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .leave-card {
+      border-radius: 14px;
+      padding: 18px 20px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+    }
+
+    .leave-card.on-leave {
+      background: rgba(239, 68, 68, 0.13);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .leave-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.9);
+      margin-right: 7px;
+    }
+
+    .leave-card.on-leave .leave-dot {
+      background: #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .updates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .update-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .update-item.is-leave {
+      border-left: 4px solid #f59e0b;
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.16), rgba(15, 23, 42, 0.86));
+    }
+
+    .update-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .tag-LEAVE {
+      background: rgba(245, 158, 11, 0.24);
+      color: #fef08a;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+    }
+
+    .tag-MAJOR {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .tag-FEATURE {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .tag-FIX {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .tag-UPDATE,
+    .tag-NEWS {
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+
+    .tag-NOTICE {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.42);
+    }
+
+    .update-item h3 {
+      margin: 4px 0 6px;
+      font-size: 16.5px;
+      color: #fff;
+    }
+
+    .update-item p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--soft);
+    }
+
+    .update-item ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .update-item li {
+      margin-bottom: 5px;
+    }
+
+    /* Tab 4: Links & Bangla Guide */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .link-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .link-card.yt {
+      border-color: rgba(239, 68, 68, 0.4);
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.16), rgba(15, 23, 42, 0.88));
+    }
+
+    .link-card.tg {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: linear-gradient(135deg, rgba(12, 74, 110, 0.2), rgba(15, 23, 42, 0.88));
+    }
+
+    .link-card.bot {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.22), rgba(15, 23, 42, 0.88));
+    }
+
+    .link-card h3 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      color: #fff;
+    }
+
+    .link-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--soft);
+    }
+
+    .bn-card {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(23, 37, 84, 0.6));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .bn-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
     }
 
     @media (max-width: 860px) {
-      .buy-grid {
+      .bn-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .bn-steps {
         grid-template-columns: 1fr;
+      }
+    }
+
+    .bn-step {
+      background: rgba(6, 10, 19, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .bn-step-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .bn-step h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: #fff;
+    }
+
+    .bn-step p {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--soft);
+      line-height: 1.6;
+    }
+
+    .bn-faq {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .bn-faq {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bn-faq-item {
+      background: rgba(6, 10, 19, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 12.8px;
+      color: var(--soft);
+    }
+
+    .bn-faq-item > strong:first-child {
+      display: block;
+      color: #fde68a;
+      margin-bottom: 4px;
+      font-size: 13.5px;
+    }
+
+    .bn-faq-item strong {
+      color: #fef3c7;
+    }
+
+    /* Tab 5: Buy License — FIRST Customer Details, SECOND Styled QR */
+    .buy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.92fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .buy-grid > *,
+    .row-2 > *,
+    .warn-grid > *,
+    .audience-grid > *,
+    .status-row > *,
+    .links-grid > * {
+      min-width: 0;
+    }
+
+    @media (max-width: 880px) {
+      .buy-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -485,22 +1081,23 @@
       margin-bottom: 16px;
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       .plan-cards {
         grid-template-columns: 1fr;
       }
     }
 
     .plan-card {
-      background: rgba(7, 11, 20, 0.8);
+      background: rgba(6, 10, 19, 0.85);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 15px;
+      padding: 14px 15px;
       cursor: pointer;
       transition: border-color 0.15s ease, transform 0.15s ease;
       position: relative;
       text-align: left;
       color: var(--text);
+      font-family: inherit;
     }
 
     .plan-card:hover {
@@ -518,16 +1115,17 @@
       position: absolute;
       top: -10px;
       right: 12px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
       background: linear-gradient(135deg, #059669, #10b981);
       color: #fff;
+      letter-spacing: 0.4px;
     }
 
     .plan-price {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 900;
       color: #fff;
     }
@@ -542,37 +1140,13 @@
       font-size: 12.5px;
       font-weight: 700;
       color: #e2e8f0;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .plan-sub {
       font-size: 11px;
       color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .qr-box {
-      background: #fff;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      border: 2px solid rgba(16, 185, 129, 0.5);
-    }
-
-    .qr-box img {
-      max-width: 250px;
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .qr-caption {
-      margin-top: 9px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #0f172a;
+      margin-top: 3px;
     }
 
     .field {
@@ -594,7 +1168,7 @@
       padding: 10px 12px;
       border-radius: 9px;
       border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(7, 11, 20, 0.9);
+      background: rgba(6, 10, 19, 0.92);
       color: #fff;
       font-size: 13.5px;
       font-family: inherit;
@@ -605,6 +1179,7 @@
     .field select:focus,
     .field textarea:focus {
       border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
     }
 
     .row-2 {
@@ -641,227 +1216,201 @@
       color: #fecaca;
     }
 
-    /* Bangla Guide */
-    .bn-card {
-      margin-top: 20px;
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(23, 37, 84, 0.55));
-      border: 1px solid rgba(56, 189, 248, 0.3);
+    /* Styled QR Card */
+    .qr-shell {
+      position: relative;
+      border-radius: 20px;
+      padding: 2px;
+      background: linear-gradient(145deg, #10b981 0%, #38bdf8 50%, #2563eb 100%);
+      box-shadow: 0 20px 48px rgba(16, 185, 129, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+
+    .qr-card-inner {
+      background: linear-gradient(180deg, #0c1426 0%, #0a101d 100%);
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .qr-top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .qr-step-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #7dd3fc;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .qr-amount-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .qr-frame {
+      position: relative;
+      background: #ffffff;
       border-radius: 16px;
       padding: 22px;
+      max-width: 296px;
+      margin: 0 auto 14px;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08), 0 14px 32px rgba(0, 0, 0, 0.45);
     }
 
-    .bn-steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 14px;
+    .qr-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: #10b981;
+      border-style: solid;
+      pointer-events: none;
     }
 
-    @media (max-width: 840px) {
-      .bn-steps {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .qr-corner.tl {
+      top: 7px;
+      left: 7px;
+      border-width: 3px 0 0 3px;
+      border-top-left-radius: 8px;
     }
 
-    @media (max-width: 500px) {
-      .bn-steps {
-        grid-template-columns: 1fr;
-      }
+    .qr-corner.tr {
+      top: 7px;
+      right: 7px;
+      border-width: 3px 3px 0 0;
+      border-top-right-radius: 8px;
     }
 
-    .bn-step {
-      background: rgba(7, 11, 20, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+    .qr-corner.bl {
+      bottom: 7px;
+      left: 7px;
+      border-width: 0 0 3px 3px;
+      border-bottom-left-radius: 8px;
     }
 
-    .bn-step-num {
-      display: inline-block;
-      font-size: 11px;
+    .qr-corner.br {
+      bottom: 7px;
+      right: 7px;
+      border-width: 0 3px 3px 0;
+      border-bottom-right-radius: 8px;
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 100%;
+      max-width: 246px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+
+    .qr-verified-bar {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.16);
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.18);
-      color: var(--cyan);
-      margin-bottom: 7px;
-    }
-
-    .bn-step h4 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      color: #fff;
-    }
-
-    .bn-step p {
-      margin: 0;
-      font-size: 12.5px;
-      color: #cbd5e1;
-      line-height: 1.55;
-    }
-
-    /* Grid 3 */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 840px) {
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .mini-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .mini-card h3 {
-      margin: 0 0 8px;
-      font-size: 15.5px;
-      color: #fff;
-    }
-
-    .mini-card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Updates Timeline */
-    .filter-row {
+      color: #0f172a;
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .filter-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: #cbd5e1;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .updates-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .update-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .update-head {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .upi-apps {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
+      margin: 10px 0 12px;
     }
 
-    .tag {
-      font-size: 10px;
+    .upi-chip {
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      letter-spacing: 0.4px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
     }
 
-    .tag-MAJOR {
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-    }
-
-    .tag-FEATURE {
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .tag-FIX {
-      background: rgba(59, 130, 246, 0.16);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.35);
-    }
-
-    .tag-NEWS {
-      background: rgba(168, 85, 247, 0.16);
-      color: #d8b4fe;
-      border: 1px solid rgba(168, 85, 247, 0.35);
-    }
-
-    .tag-NOTICE {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .update-item h3 {
-      margin: 4px 0 6px;
-      font-size: 16.5px;
-      color: #fff;
-    }
-
-    .update-item p {
-      margin: 0 0 10px;
-      font-size: 13.5px;
-      color: #cbd5e1;
-    }
-
-    .update-item ul {
-      margin: 0;
-      padding-left: 18px;
+    .qr-caption {
       font-size: 13px;
-      color: #94a3b8;
+      color: #e2e8f0;
+      margin: 0 0 10px;
     }
 
-    .update-item li {
-      margin-bottom: 5px;
+    .qr-note {
+      font-size: 11.8px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 10px;
+      padding: 9px 12px;
+      text-align: left;
+      line-height: 1.5;
     }
 
-    /* Support & Footer */
-    .contact-grid {
+    /* Tab 6: Coming Soon Features & Bangla Guide */
+    .soon-hero {
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.25), rgba(15, 23, 42, 0.92), rgba(12, 74, 110, 0.22));
+      border: 1px solid rgba(168, 85, 247, 0.38);
+    }
+
+    .soon-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+      text-align: left;
     }
 
-    @media (max-width: 780px) {
-      .contact-grid {
+    @media (max-width: 680px) {
+      .soon-grid {
         grid-template-columns: 1fr;
       }
     }
 
+    .soon-item {
+      background: rgba(6, 10, 19, 0.68);
+      border: 1px dashed rgba(168, 85, 247, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--soft);
+    }
+
+    .soon-item strong {
+      display: block;
+      color: #e9d5ff;
+      margin-bottom: 3px;
+    }
+
+    /* Footer */
     .footer {
-      margin: 42px 0 30px;
-      padding-top: 20px;
+      margin: 42px 0 28px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
     }
   </style>
@@ -869,56 +1418,255 @@
 
 <body>
   <header class="navbar">
-    <div class="container nav-inner">
-      <div class="brand">
-        <img src="logo.png" alt="BhumiDesk Expert Logo" onerror="this.style.display='none'" />
-        <div>
-          <div class="brand-name">BhumiDesk Expert <span style="color:#34d399;">v5.0.4</span></div>
-          <div class="brand-sub">PC Chrome &amp; Edge • BanglarBhumi &amp; DRSR / e-Nathikaran</div>
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <img src="logo.png" alt="BhumiDesk Expert Logo" onerror="this.style.display='none'" />
+          <div>
+            <div class="brand-name">
+              BhumiDesk Expert
+              <span class="ver-chip" id="navVersionChip">v5.0.6</span>
+            </div>
+            <div class="brand-sub">PC Chrome &amp; Edge • BanglarBhumi &amp; DRSR / e-Nathikaran</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="pill-mini green" id="liveRelayVerPill">Checking relay...</span>
+          <span class="pill-mini amber">⭐ 100+ Free &amp; PRO Users</span>
         </div>
       </div>
-      <nav class="nav-links">
-        <a href="#who-uses">Who It's For</a>
-        <a href="#features">Features</a>
-        <a href="#updates">Changelog</a>
-        <a href="#bangla-guide">বাংলা গাইড</a>
-        <a href="#contact">Support</a>
-        <a href="#buy-license" class="nav-cta">💳 Buy License</a>
-      </nav>
+
+      <!-- 5 Main Tabs + Future Features/Guide Tab -->
+      <div class="tab-bar-wrap">
+        <nav class="tab-bar" role="tablist" aria-label="BhumiDesk Expert Docs Navigation">
+          <button type="button" class="tab-btn tab-warn active" role="tab" data-tab="before-buy" aria-selected="true">
+            ⚠️ 1. Before Buy
+          </button>
+          <button type="button" class="tab-btn" role="tab" data-tab="who-uses" aria-selected="false">
+            👥 2. BhumiExpert
+          </button>
+          <button type="button" class="tab-btn" role="tab" data-tab="news-updates" aria-selected="false">
+            📢 3. News &amp; Support <span class="star-dot" title="Check daily">*</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" data-tab="guide-links" aria-selected="false">
+            📖 4. Links &amp; বাংলা গাইড
+          </button>
+          <button type="button" class="tab-btn tab-buy" role="tab" data-tab="buy-license" aria-selected="false">
+            💳 5. Buy License
+          </button>
+          <button type="button" class="tab-btn" role="tab" data-tab="features-soon" aria-selected="false">
+            🧩 Features &amp; Guide <span class="soon-chip">SOON</span>
+          </button>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <div id="noticeBannerHost"></div>
 
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="hero-top-pills">
-        <span class="hero-badge" id="heroVersionBadge">✓ Live Release • v5.0.4 (PC Chromium)</span>
-        <span class="hero-badge" style="background:rgba(245,158,11,0.16); color:#fde68a; border-color:rgba(245,158,11,0.45);">⭐ 100+ Free &amp; PRO Customers</span>
-        <span class="hero-badge cyan" id="liveRelayVerPill">Checking live release...</span>
-      </div>
-      <h1>Work Faster on <span>BanglarBhumi &amp; DRSR / e-Nathikaran</span></h1>
-      <p>
-        Trusted desktop productivity suite for <strong>Advocates, Deed Writers, Law Clerks, CSC / BSK Operators, Data
-          Entry Operators &amp; Individuals</strong> across West Bengal.
-        Includes <strong>1-Hour Free Trial</strong>, OTP fix, live per-district land types (all 23 WB districts), silent
-        background OCR, official A4 Market Value Print, Excel Bulk Mutation, 2-way Telegram support, and 1-click
-        <code>updater.exe</code>.
-      </p>
-      <div class="hero-actions">
-        <div class="hero-actions-primary">
+    <!-- =========================================================== -->
+    <!-- TAB 1: BEFORE BUY (All Warnings, Offline 6 Limit + ₹8 Extra) -->
+    <!-- =========================================================== -->
+    <section id="tab-before-buy" class="tab-panel active" role="tabpanel">
+      <div class="hero-compact">
+        <h1>Read Carefully <span>Before Buying</span> BhumiDesk Expert</h1>
+        <p>
+          Please review every portal warning, license refund rule, and emergency offline Plot &amp; Khatian quota below
+          before purchasing. Try the <strong>1-Hour Free Trial</strong> inside the extension first!
+        </p>
+        <div class="btn-row">
           <a class="btn btn-green" id="heroUpdaterBtn" href="https://skmdarif.github.io/bhumiexpert/updater.exe">⬇
             Download updater.exe (Install / Update)</a>
-          <a class="btn btn-primary" href="#buy-license">💳 Buy PRO Key (₹99/Wk • ₹199/Mo)</a>
+          <button type="button" class="btn btn-primary" data-go-tab="buy-license">💳 Go to Buy License (Tab 5)</button>
+          <button type="button" class="btn btn-amber" data-go-tab="news-updates">📢 Daily News &amp; Leave *</button>
         </div>
-        <div class="hero-actions-secondary">
-          <a class="btn btn-amber btn-pill" href="#bangla-guide">📖 বাংলা গাইড</a>
-          <a id="ctaTelegram" class="btn btn-ghost btn-pill" href="https://t.me/BhumiSetu_bot" target="_blank"
-            rel="noopener">🤖
-            @BhumiSetu_bot</a>
-          <a class="btn btn-bhumisetu btn-pill" href="https://skmdarif.github.io/BhumiSetu/" target="_blank"
-            rel="noopener">🌉 BhumiSetu ↗</a>
+      </div>
+
+      <div class="warn-grid">
+        <!-- Portal Changes Warning -->
+        <div class="warn-card red">
+          <div class="warn-head">
+            <span class="warn-ico">🌐</span>
+            <h3>1. Government Portal Changes &amp; Uptime</h3>
+          </div>
+          <p>
+            BhumiDesk Expert is an <strong>independent productivity tool</strong> and is <strong>not affiliated with the
+              Government of West Bengal</strong>.
+          </p>
+          <ul>
+            <li>All live features depend on <code>banglarbhumi.gov.in</code>, <code>igr.wb.gov.in</code>, and
+              <code>wbregistration.gov.in</code> uptime and page structure.</li>
+            <li>If the government portal updates its HTML, API, captcha, or login flow, affected features may stop
+              working temporarily until an update is released.</li>
+          </ul>
+          <div class="bn-note">
+            বাংলা সতর্কতা: সরকারি পোর্টালের পরিবর্তন, সার্ভার ডাউন বা মেইনটেনেন্সের কারণে কোনো ফিচার সাময়িকভাবে বন্ধ
+            থাকতে পারে। এটি কোনো সরকারি অ্যাপ নয়।
+          </div>
+        </div>
+
+        <!-- License & Refund Policy -->
+        <div class="warn-card">
+          <div class="warn-head">
+            <span class="warn-ico">🔒</span>
+            <h3>2. License Binding &amp; No-Refund Policy</h3>
+          </div>
+          <p>
+            Every <code>BDEX3-...</code> key is cryptographically bound to one PC's <code>BDX-XXXXXXXX</code> Device ID.
+          </p>
+          <ul>
+            <li><strong>Strictly Non-Refundable:</strong> Once a license key is generated and issued, <strong>no refund
+                or cancellation</strong> is possible.</li>
+            <li>Test everything first with the built-in <strong>1-Hour Free Trial</strong> before paying.</li>
+            <li>Double-check your <code>BDX-XXXXXXXX</code> Device ID before submitting your order.</li>
+          </ul>
+          <div class="bn-note">
+            বাংলা সতর্কতা: পেমেন্ট করার আগে ১ ঘণ্টার ফ্রি ট্রায়াল নিয়ে টেস্ট করুন। লাইসেন্স কী ইস্যু হয়ে গেলে কোনো
+            রিফান্ড দেওয়া হবে না।
+          </div>
+        </div>
+
+        <!-- Emergency Server Down + Offline Plot & Khatian Quota -->
+        <div class="warn-card cyan full">
+          <div class="warn-head">
+            <span class="warn-ico">🆘</span>
+            <h3>3. Emergency Server-Down Mode — Offline Plot &amp; Khatian Search Limit</h3>
+          </div>
+          <p>
+            When official BanglarBhumi servers are down or not responding, PRO license holders can request emergency
+            <strong>Offline Plot &amp; Khatian JSON files</strong> (to print via the Offline Print button in v5.0.6+):
+          </p>
+
+          <div class="quota-strip">
+            <div class="quota-box">
+              <div class="quota-val green">6 Total</div>
+              <div class="quota-lbl">Included Searches (Mixed Khatian &amp; Plot)</div>
+            </div>
+            <div class="quota-box">
+              <div class="quota-val amber">₹8 / Search</div>
+              <div class="quota-lbl">Extra Paid Service After 6 Searches</div>
+            </div>
+            <div class="quota-box">
+              <div class="quota-val cyan">Data Banks</div>
+              <div class="quota-lbl">Also Available Directly on Our Data Banks</div>
+            </div>
+          </div>
+
+          <ul>
+            <li><strong>Included quota is limited to 6 searches only</strong> — counted as <strong>mixed Khatian &amp;
+                Plot</strong> (e.g., 3 Khatiyans + 3 Plots = 6).</li>
+            <li><strong>After 6 searches</strong>, every additional offline Plot or Khatian search is a <strong>paid
+                service at ₹8 per search</strong>.</li>
+            <li><strong>Also available on our Data Banks:</strong> Offline Plot &amp; Khatian JSON records are also
+              available through our Data Banks during server outages.</li>
+            <li>Please allow a <strong>minimum 30-minute wait</strong> after sending District, Block, Mouza / JL details
+              to <a href="https://t.me/BhumiExpertSupport" target="_blank" rel="noopener">@BhumiExpertSupport</a>.</li>
+            <li>Offline Plot &amp; Khatian Print requires an active <strong>BDEX3 PRO key</strong> (not unlocked in the
+              1-Hour Free Trial).</li>
+          </ul>
+
+          <div class="bn-note">
+            বাংলায় নিয়ম: জরুরি সময়ে সার্ভার বন্ধ থাকলে অফলাইন Plot ও Khatian সার্চ <strong>মোট ৬টি পর্যন্ত (খতিয়ান ও দাগ
+              মিলিয়ে)</strong> অন্তর্ভুক্ত। ৬টির পর প্রতিটি অতিরিক্ত সার্চের জন্য <strong>₹৮ টাকা পেইড চার্জ</strong>
+            প্রযোজ্য। এই সুবিধা <strong>আমাদের Data Banks-এও পাওয়া যায়</strong>।
+          </div>
+        </div>
+
+        <!-- Official Download & Security -->
+        <div class="warn-card green full">
+          <div class="warn-head">
+            <span class="warn-ico">🛡️</span>
+            <h3>4. Official Source &amp; Safe Installation Only</h3>
+          </div>
+          <p>
+            Download <code>updater.exe</code> and updates <strong>only from this official GitHub Docs page</strong>.
+            Never use modified extensions, pirated keys, or untrusted links from third parties.
+          </p>
+        </div>
+      </div>
+
+      <!-- * Marked Daily Check Reminder -->
+      <div class="daily-check-box">
+        <div style="font-size:13.5px; color:#fef3c7; max-width:740px;">
+          <span class="star-badge">* DAILY CHECK</span>
+          <strong>Check Tab 3 (News &amp; Support) every day!</strong>
+          All live support leaves, holiday breaks, server outages, download pauses, and new version announcements are
+          posted in <strong>News &amp; Support *</strong>.
+          <div style="font-size:12.3px; color:#fde68a; margin-top:4px;">
+            * প্রতিদিন <strong>News &amp; Support</strong> ট্যাবটি চেক করুন — সাপোর্ট ছুটি, হলিডে ব্রেক, সার্ভার স্ট্যাটাস ও
+            নতুন আপডেটের সব খবর সেখানে পোস্ট করা হয়।
+          </div>
+        </div>
+        <button type="button" class="btn btn-amber btn-sm" data-go-tab="news-updates">Open News &amp; Support * →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- TAB 2: BHUMIEXPERT (Who Will Need It)                       -->
+    <!-- =========================================================== -->
+    <section id="tab-who-uses" class="tab-panel" role="tabpanel">
+      <div class="sec-title">
+        <h2>Who Needs BhumiDesk Expert?</h2>
+        <span>Built for daily West Bengal land-record, court &amp; registration workflows</span>
+      </div>
+
+      <div class="audience-grid">
+        <div class="aud-card">
+          <div class="aud-ico">⚖️</div>
+          <h3>Advocates</h3>
+          <span class="aud-bn">অ্যাডভোকেট / আইনজীবী</span>
+          <p>Quickly verify Khatian, Plot, Case Status, and official A4 Market Value reports with clean print-ready
+            documentation for clients and court files.</p>
+        </div>
+        <div class="aud-card">
+          <div class="aud-ico">🏛️</div>
+          <h3>Lawyers &amp; Legal Chambers</h3>
+          <span class="aud-bn">লয়ার / লিগ্যাল টিম</span>
+          <p>Check land ownership histories faster, print clean A4 PDFs without portal clutter, and keep recurring office
+            workflows organized across cases.</p>
+        </div>
+        <div class="aud-card">
+          <div class="aud-ico">✍️</div>
+          <h3>Deed Writers</h3>
+          <span class="aud-bn">দলিল লেখক</span>
+          <p>Save hours on DRSR / e-Nathikaran forms with 40+ Seller/Buyer &amp; Land Details Copy/Paste, silent OCR,
+            and official A4 Market Value sheets.</p>
+        </div>
+        <div class="aud-card">
+          <div class="aud-ico">📁</div>
+          <h3>Law Clerks &amp; Muhuris</h3>
+          <span class="aud-bn">ক্লার্ক / মহুরি</span>
+          <p>Auto-fill recurring case prefixes (2026/2027), remember District/Block/Mouza defaults, and track Mutation,
+            Conversion &amp; Warish status fast.</p>
+        </div>
+        <div class="aud-card">
+          <div class="aud-ico">🏢</div>
+          <h3>CSC / BSK Operators</h3>
+          <span class="aud-bn">CSC / BSK অপারেটর</span>
+          <p>Handle back-to-back citizen requests smoothly with 1-click Reset Session, OTP gateway health monitor, and
+            offline All-WB Excel bulk filling.</p>
+        </div>
+        <div class="aud-card">
+          <div class="aud-ico">⌨️</div>
+          <h3>Data Entry Operators</h3>
+          <span class="aud-bn">ডাটা এন্ট্রি অপারেটর</span>
+          <p>Eliminate typos using live per-district Land Type codes, searchable Mouza dropdowns, Cross-Profile memory,
+            and clean Excel (.xlsx / .csv) imports.</p>
+        </div>
+        <div class="aud-card" style="grid-column: 1 / -1;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:flex-start; gap:14px; max-width:740px;">
+              <div class="aud-ico" style="margin-bottom:0; flex:0 0 auto;">👤</div>
+              <div>
+                <h3>Individuals &amp; Land Owners</h3>
+                <span class="aud-bn">সাধারণ জমি মালিক / ব্যক্তি</span>
+                <p>Try free for 1 hour to inspect your land records, generate clean A4 PDF printouts, and calculate
+                  Market Value without confusing government portal layouts.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-go-tab="features-soon">See Upcoming Features Guide →</button>
+          </div>
         </div>
       </div>
 
@@ -929,7 +1677,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-val">1H Free Trial</div>
-          <div class="stat-lbl">Test All Tools Before Buying</div>
+          <div class="stat-lbl">Test All Standard Tools Before Buying</div>
         </div>
         <div class="stat-card">
           <div class="stat-val">Silent OCR</div>
@@ -942,93 +1690,185 @@
       </div>
     </section>
 
-    <!-- BUILT FOR PROFESSIONALS & INDIVIDUALS -->
-    <section id="who-uses">
+    <!-- =========================================================== -->
+    <!-- TAB 3: NEWS & SUPPORT (Leaves, Holiday Breaks, Updates)     -->
+    <!-- =========================================================== -->
+    <section id="tab-news-updates" class="tab-panel" role="tabpanel">
       <div class="sec-title">
-        <h2>Built for Professionals &amp; Individuals</h2>
-        <span>Designed for daily high-volume land-record &amp; registration workflows in West Bengal</span>
+        <h2>📢 News, Updates &amp; Live Support Leave Notices <span style="color:#fbbf24;">*</span></h2>
+        <span id="lastUpdatedMeta">Updated daily — please check here first</span>
       </div>
-      <div class="audience-grid">
-        <div class="aud-card">
-          <div class="aud-ico">⚖️</div>
-          <h3>Advocates</h3>
-          <p>Quickly verify Khatian, Plot, Case Status, and official Market Value A4 reports with clean print-ready
-            documentation for clients and court files.</p>
+
+      <div class="status-row">
+        <div class="leave-card" id="leaveStatusCard">
+          <div style="font-size:14.5px; font-weight:800; color:#fff; margin-bottom:4px;">
+            <span class="leave-dot"></span><span id="leaveStatusLabel">Regular Support Hours</span>
+          </div>
+          <div style="font-size:12.8px; color:#d1fae5;" id="leaveStatusMsg">
+            Live Telegram support runs daily 9:00 AM – 2:00 AM IST. Always check this tab (*) daily for any holiday breaks
+            or emergency leaves.
+          </div>
         </div>
-        <div class="aud-card">
-          <div class="aud-ico">✍️</div>
-          <h3>Deed Writers</h3>
-          <p>Save hours on DRSR / e-Nathikaran forms with 40+ Seller/Buyer &amp; Land Details Copy/Paste, silent OCR,
-            and official A4 Market Value sheets.</p>
+        <div class="card" style="padding:16px 18px;">
+          <div style="font-size:12px; font-weight:800; color:#7dd3fc; margin-bottom:6px;">LIVE RELAY &amp; OTP GATEWAY</div>
+          <div id="docsLiveStatusMini" style="font-size:13px; color:#e2e8f0;">Loading live relay OTP pulse...</div>
+          <div id="relayVersionDetail" style="font-size:11.5px; color:var(--muted); margin-top:4px;">Checking latest release...</div>
         </div>
-        <div class="aud-card">
-          <div class="aud-ico">📁</div>
-          <h3>Law Clerks</h3>
-          <p>Auto-fill recurring case prefixes (2026/2027), remember District/Block/Mouza defaults, and track Mutation,
-            Conversion &amp; Warish status fast.</p>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" data-filter="ALL">All</button>
+        <button type="button" class="filter-btn" data-filter="LEAVE">Leave / Holiday</button>
+        <button type="button" class="filter-btn" data-filter="MAJOR">Major</button>
+        <button type="button" class="filter-btn" data-filter="FEATURE">Features</button>
+        <button type="button" class="filter-btn" data-filter="FIX">Fixes</button>
+        <button type="button" class="filter-btn" data-filter="NOTICE">Notices</button>
+      </div>
+
+      <div id="updatesHost" class="updates-list"></div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- TAB 4: LINKS & BANGLA GUIDE (YT, Telegram, How to Buy)      -->
+    <!-- =========================================================== -->
+    <section id="tab-guide-links" class="tab-panel" role="tabpanel">
+      <div class="sec-title">
+        <h2>YouTube, Telegram &amp; লাইসেন্স নেওয়ার বাংলা গাইড</h2>
+        <span>Official channels &amp; step-by-step instructions</span>
+      </div>
+
+      <div class="links-grid">
+        <div class="link-card yt">
+          <div>
+            <h3>▶ YouTube Channel &amp; Video Guides</h3>
+            <p>Step-by-step setup videos, new feature demos, and offline Plot &amp; Khatian print tutorials.</p>
+          </div>
+          <div id="ytLinkHost">
+            <span class="btn btn-red btn-sm" style="opacity:0.75; cursor:default;">YouTube Link Coming Soon</span>
+          </div>
         </div>
-        <div class="aud-card">
-          <div class="aud-ico">🏢</div>
-          <h3>CSC / BSK Operators</h3>
-          <p>Handle back-to-back citizen requests smoothly with 1-click Reset Session, OTP gateway health monitor, and
-            offline All-WB Excel bulk filling.</p>
+
+        <div class="link-card tg">
+          <div>
+            <h3>✈ Telegram Support &amp; Offline JSON</h3>
+            <p>Direct support for offline Plot/Khatian JSON requests (min. 30 min wait) and license order assistance.</p>
+          </div>
+          <div class="btn-row">
+            <a id="guideTgSupportBtn" class="btn btn-primary btn-sm" href="https://t.me/BhumiExpertSupport"
+              target="_blank" rel="noopener">@BhumiExpertSupport ↗</a>
+            <a id="guideTgOrderBtn" class="btn btn-ghost btn-sm" href="https://t.me/BhumiDeskExpert" target="_blank"
+              rel="noopener">@BhumiDeskExpert ↗</a>
+          </div>
         </div>
-        <div class="aud-card">
-          <div class="aud-ico">⌨️</div>
-          <h3>Data Entry Operators</h3>
-          <p>Eliminate typos using live per-district Land Type codes, searchable Mouza dropdowns, Cross-Profile memory,
-            and clean Excel (.xlsx / .csv) imports.</p>
+
+        <div class="link-card bot">
+          <div>
+            <h3>🤖 2-Way Bot &amp; Email</h3>
+            <p>In-extension 2-way Telegram replies (9:00 AM – 2:00 AM IST) or direct email support.</p>
+          </div>
+          <div class="btn-row">
+            <a id="guideTgBotBtn" class="btn btn-green btn-sm" href="https://t.me/BhumiSetu_bot" target="_blank"
+              rel="noopener">@BhumiSetu_bot ↗</a>
+            <a id="guideEmailBtn" class="btn btn-ghost btn-sm" href="mailto:ebhumi.arif@gmail.com">✉ Email</a>
+          </div>
         </div>
-        <div class="aud-card">
-          <div class="aud-ico">👤</div>
-          <h3>Individuals &amp; Land Owners</h3>
-          <p>Try free for 1 hour to check your land records, generate clean A4 PDF printouts, and calculate Market Value
-            without confusing portal layouts.</p>
+      </div>
+
+      <!-- Full Bangla License Guide -->
+      <div class="bn-card">
+        <div class="sec-title" style="margin-bottom:6px;">
+          <h2>📖 কীভাবে ইনস্টল ও লাইসেন্স নেবেন? (সম্পূর্ণ বাংলা গাইড)</h2>
+          <span style="color:#7dd3fc;">মাত্র ২ মিনিটে চালু করুন</span>
+        </div>
+        <p style="margin:0; font-size:13.5px; color:#cbd5e1;">
+          <strong>BhumiDesk Expert v5.0.6 (PC Chrome &amp; Edge)</strong> চালু করে লাইসেন্স নিতে নিচের ৪টি সহজ ধাপ অনুসরণ করুন:
+        </p>
+
+        <div class="bn-steps">
+          <div class="bn-step">
+            <span class="bn-step-num">ধাপ ১</span>
+            <h4>updater.exe ডাউনলোড ও ইনস্টল</h4>
+            <p>
+              <strong>Download updater.exe</strong> বাটনে ক্লিক করে রান করুন (Windows সতর্কবার্তা এলে <em>More info → Run
+                anyway</em>)।
+              তারপর <code>chrome://extensions</code> খুলে <strong>Developer mode ON</strong> → <strong>Load
+                unpacked</strong> → <code>C:\BhumiDesk-Expert</code> সিলেক্ট করুন।
+            </p>
+          </div>
+          <div class="bn-step">
+            <span class="bn-step-num">ধাপ ২</span>
+            <h4>ফ্রি ট্রায়াল ও Device ID কপি</h4>
+            <p>
+              এক্সটেনশনের <strong>License &amp; Update</strong> ট্যাবে যান। প্রথমে <strong>Start 1-Hour Free
+                Trial</strong> করে টেস্ট করুন।
+              এরপর <strong>Copy Device ID</strong> চাপিয়ে আপনার <code>BDX-XXXXXXXX</code> কোডটি কপি করুন।
+            </p>
+          </div>
+          <div class="bn-step">
+            <span class="bn-step-num">ধাপ ৩</span>
+            <h4>Tab 5-এ তথ্য দিন ও QR পেমেন্ট করুন</h4>
+            <p>
+              <strong>Buy License (Tab 5)</strong>-এ গিয়ে প্রথমে আপনার নাম, ফোন, ঠিকানা ও <code>BDX-XXXXXXXX</code>
+              দিন।
+              তারপর ডানদিকের QR-এ <strong>₹৯৯ (৭ দিন)</strong> বা <strong>₹১৯৯ (৩০ দিন)</strong> পেমেন্ট করে UTR নম্বর
+              ও স্ক্রিনশট সহ Telegram-এ পাঠান।
+            </p>
+          </div>
+          <div class="bn-step">
+            <span class="bn-step-num">ধাপ ৪</span>
+            <h4>BDEX3 লাইসেন্স অ্যাক্টিভ করুন</h4>
+            <p>
+              যাচাই হওয়ার পর Telegram-এ আপনার নতুন <code>BDEX3-...</code> কী পাঠানো হবে।
+              এক্সটেনশনের <strong>Activate License</strong> বক্সে বসিয়ে অ্যাক্টিভ করুন! মেয়াদ আপডেট হলে <strong>Sync
+                Calendar</strong> চাপুন।
+            </p>
+          </div>
+        </div>
+
+        <div class="bn-faq">
+          <div class="bn-faq-item">
+            <strong>জরুরি অফলাইন Plot ও Khatian সার্চ নিয়ম কী?</strong>
+            সার্ভার বন্ধ থাকলে <strong>মোট ৬টি সার্চ (খতিয়ান ও দাগ মিলিয়ে)</strong> অন্তর্ভুক্ত। ৬টির পর প্রতিটি অতিরিক্ত
+            সার্চের জন্য <strong>₹৮ টাকা</strong> পেইড চার্জ লাগবে। এই ফাইলগুলো আমাদের <strong>Data Banks</strong> থেকেও
+            নেওয়া যাবে।
+          </div>
+          <div class="bn-faq-item">
+            <strong>সাপোর্ট ছুটি বা হলিডে ব্রেক কীভাবে জানব?</strong>
+            <strong>* প্রতিদিন Tab 3 (News &amp; Support)</strong> চেক করুন। যেকোনো ছুটি, সার্ভার সমস্যা বা নতুন
+            আপডেট সবার আগে সেখানেই জানানো হয়।
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- BUY LICENSE & QR SECTION -->
-    <section id="buy-license">
+    <!-- =========================================================== -->
+    <!-- TAB 5: BUY LICENSE — FIRST Customer Details, SECOND Styled QR -->
+    <!-- =========================================================== -->
+    <section id="tab-buy-license" class="tab-panel" role="tabpanel">
       <div class="sec-title">
         <h2>💳 Buy PRO License (Instant Verification)</h2>
-        <span>Try 1-Hour Free First • Pay via UPI QR ➜ Send Order on Telegram / Email</span>
+        <span>Step 1: Enter Customer Details → Step 2: Scan Styled UPI QR &amp; Send Order</span>
       </div>
 
       <div class="buy-grid">
+        <!-- FIRST: Customer & Device Details -->
         <div class="card">
-          <h3 style="margin:0 0 12px; font-size:15.5px; color:#fff;">1. Choose Plan &amp; Scan UPI QR</h3>
+          <h3 style="margin:0 0 12px; font-size:16px; color:#fff;">1. Customer Details &amp; Plan Selection</h3>
+
           <div class="plan-cards">
-            <button type="button" class="plan-card selected" data-plan="WEEKLY" data-price="99" data-days="7"
-              data-label="PRO Weekly (₹99 / 7 Days)">
+            <button type="button" class="plan-card selected" data-plan="WEEKLY" data-price="99" data-days="7">
               <div class="plan-price">₹99 <small>/ Week</small></div>
               <div class="plan-title">7 Days PRO License</div>
-              <div class="plan-sub">All Modules + OTP Fix + Live Support</div>
+              <div class="plan-sub">All Modules + Offline Print (6 Limit)</div>
             </button>
-            <button type="button" class="plan-card" data-plan="MONTHLY" data-price="199" data-days="30"
-              data-label="PRO Monthly (₹199 / 30 Days)">
+            <button type="button" class="plan-card" data-plan="MONTHLY" data-price="199" data-days="30">
               <span class="plan-badge">BEST VALUE</span>
               <div class="plan-price">₹199 <small>/ Month</small></div>
               <div class="plan-title">30 Days PRO License</div>
-              <div class="plan-sub">All Modules + OTP Fix + Live Support</div>
+              <div class="plan-sub">All Modules + Offline Print (6 Limit)</div>
             </button>
           </div>
 
-          <div class="qr-box">
-            <img src="payment-qr.png" alt="Paytm / UPI Payment QR Code" />
-            <div class="qr-caption" id="qrAmountPrompt">Scan &amp; Pay <strong>₹99 (7 Days PRO)</strong> using Paytm,
-              PhonePe, GPay or any UPI app</div>
-          </div>
-
-          <div
-            style="margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(56,189,248,0.09); border:1px solid rgba(56,189,248,0.28); font-size:12px; color:#bae6fd;">
-            <strong>Free 1-Hour Trial:</strong> Open Extension ➜ <strong>License &amp; Update</strong> tab ➜ click
-            <strong>Start 1-Hour Free Trial</strong> before paying.
-          </div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin:0 0 12px; font-size:15.5px; color:#fff;">2. Enter Customer &amp; Device Details</h3>
           <form id="orderForm" onsubmit="return false;">
             <div class="row-2">
               <div class="field">
@@ -1066,161 +1906,110 @@
               <input type="text" id="buyerUtr" placeholder="e.g., 436128901234 (or attach screenshot on Telegram)" />
             </div>
 
+            <div
+              style="margin-bottom:12px; padding:9px 11px; border-radius:9px; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.35); font-size:12px; color:#fde68a;">
+              * By ordering, you confirm you read <strong><a href="#before-buy" data-go-tab="before-buy"
+                  style="color:#fef08a; text-decoration:underline;">Tab 1: Before Buy</a></strong> (non-refundable
+              license, portal dependency, 6 mixed offline searches + ₹8 extra).
+            </div>
+
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button type="button" id="sendOrderTgBtn" class="btn btn-green" style="flex:1;">📲 Send Order on Telegram
-                ↗</button>
-              <button type="button" id="copyOrderBtn" class="btn btn-ghost">📋 Copy Order</button>
+              <button type="button" id="sendOrderTgBtn" class="btn btn-green" style="flex:1;">📲 Send Order on Telegram ↗</button>
+              <button type="button" id="copyOrderBtn" class="btn btn-ghost">📋 Copy</button>
               <button type="button" id="sendOrderEmailBtn" class="btn btn-primary">✉️ Email</button>
             </div>
             <div id="orderStatusBox" class="order-status"></div>
           </form>
         </div>
-      </div>
 
-      <!-- BANGLA HOW TO GET LICENSE & INSTALL GUIDE -->
-      <div id="bangla-guide" class="bn-card">
-        <div class="sec-title" style="margin-bottom:6px;">
-          <h2>📖 কীভাবে ইনস্টল ও লাইসেন্স নেবেন? (বাংলা গাইড)</h2>
-          <span style="color:#7dd3fc;">মাত্র ২ মিনিটে চালু করুন</span>
+        <!-- SECOND: Styled Payment QR Card -->
+        <div class="qr-shell">
+          <div class="qr-card-inner">
+            <div class="qr-top-header">
+              <span class="qr-step-label">2. Scan &amp; Pay UPI QR</span>
+              <span class="qr-amount-pill" id="qrAmountPill">₹99 • 7 Days</span>
+            </div>
+
+            <div class="qr-frame">
+              <span class="qr-corner tl"></span>
+              <span class="qr-corner tr"></span>
+              <span class="qr-corner bl"></span>
+              <span class="qr-corner br"></span>
+              <img src="payment-qr.png" alt="Paytm / UPI Payment QR Code" />
+              <div class="qr-verified-bar">
+                <span style="color:#059669;">●</span> Official BhumiDesk UPI Payment
+              </div>
+            </div>
+
+            <div class="upi-apps">
+              <span class="upi-chip">Paytm</span>
+              <span class="upi-chip">PhonePe</span>
+              <span class="upi-chip">Google Pay</span>
+              <span class="upi-chip">BHIM UPI</span>
+            </div>
+
+            <p class="qr-caption" id="qrAmountPrompt">
+              Scan &amp; Pay <strong>₹99 (7 Days PRO)</strong> after filling your details on the left.
+            </p>
+
+            <div class="qr-note">
+              <strong>Next Step:</strong> After payment, enter your <strong>UTR / Transaction ID</strong> in the form
+              and click <strong>Send Order on Telegram</strong> with your payment screenshot.
+              <br />
+              <span style="color:#bae6fd;">পেমেন্ট করার পর UTR নম্বর ও স্ক্রিনশট সহ Telegram-এ অর্ডার পাঠিয়ে দিন।</span>
+            </div>
+          </div>
         </div>
-        <p style="margin:0; font-size:13px; color:#cbd5e1;">
-          <strong>BhumiDesk Expert v5.0.4 (PC Chrome &amp; Edge)</strong> ব্যবহার করতে নিচের ৪টি সহজ ধাপ অনুসরণ করুন:
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- FUTURE TAB: FEATURES & GUIDE (Bangla — After Portal Fix)    -->
+    <!-- =========================================================== -->
+    <section id="tab-features-soon" class="tab-panel" role="tabpanel">
+      <div class="soon-hero">
+        <span class="notice-pill" style="background:rgba(168,85,247,0.28); color:#f3e8ff; border-color:rgba(168,85,247,0.55); margin-bottom:10px;">
+          COMING SOON • AFTER BANGLARBHUMI STABILIZES
+        </span>
+        <h2 style="margin:6px 0 10px; font-size:26px; color:#fff;">Extension Features &amp; বাংলা User Guide</h2>
+        <p style="margin:0 auto; max-width:680px; font-size:14.5px; color:#e2e8f0;">
+          Full module-by-module feature documentation and step-by-step <strong>বাংলা</strong> guide will be published in
+          this tab a few days later, once BanglarBhumi portal services are working smoothly again.
+        </p>
+        <p style="margin:10px auto 0; max-width:660px; font-size:13.5px; color:#d8b4fe;">
+          বাংলারভূমি পোর্টাল স্বাভাবিকভাবে কাজ শুরু করার কয়েকদিন পর এখানে সম্পূর্ণ ফিচার লিস্ট ও বাংলা ব্যবহার গাইড যুক্ত
+          করা হবে।
         </p>
 
-        <div class="bn-steps">
-          <div class="bn-step">
-            <span class="bn-step-num">ধাপ ১</span>
-            <h4>updater.exe ডাউনলোড ও ইনস্টল</h4>
-            <p>
-              উপরের <strong>Download updater.exe</strong> বাটনে ক্লিক করে রান করুন (Windows সতর্কবার্তা এলে <em>More
-                info → Run anyway</em>)।
-              তারপর <code>chrome://extensions</code> খুলে <strong>Developer mode ON</strong> → <strong>Load
-                unpacked</strong> → <code>C:\BhumiDesk-Expert</code> সিলেক্ট করুন।
-            </p>
+        <div class="soon-grid">
+          <div class="soon-item">
+            <strong>⚡ BanglarBhumi Bulk Mutation &amp; Land Types</strong>
+            All-WB Excel template, Case Year (2026/2027), searchable Mouza &amp; live Land Type code walkthrough.
           </div>
-          <div class="bn-step">
-            <span class="bn-step-num">ধাপ ২</span>
-            <h4>Device ID কপি করুন</h4>
-            <p>
-              এক্সটেনশনের <strong>License &amp; Update</strong> ট্যাবে যান (প্রথমে <strong>Start 1-Hour Free
-                Trial</strong> করে ফ্রি টেস্টও করতে পারেন) ➜
-              <strong>Copy Device ID</strong> ক্লিক করে <code>BDX-XXXXXXXX</code> কোডটি কপি করুন।
-            </p>
+          <div class="soon-item">
+            <strong>🏛 DRSR / e-Nathikaran Silent OCR</strong>
+            Seller/Buyer copy-paste, automatic silent CAPTCHA fill, and official A4 Market Value print guide.
           </div>
-          <div class="bn-step">
-            <span class="bn-step-num">ধাপ ৩</span>
-            <h4>QR-এ পেমেন্ট ও অর্ডার পাঠান</h4>
-            <p>
-              <strong>₹৯৯ (৭ দিন)</strong> বা <strong>₹১৯৯ (৩০ দিন)</strong> বেছে Paytm/PhonePe/GPay দিয়ে QR স্ক্যান
-              করুন।
-              উপরের ফর্মে নাম, ঠিকানা, ফোন, Device ID ও UTR দিয়ে <strong>Send Order on Telegram</strong> ক্লিক করুন।
-            </p>
+          <div class="soon-item">
+            <strong>📄 Offline Plot &amp; Khatian JSON Print</strong>
+            How to request JSON files (6 mixed included / ₹8 extra), upload safely, and print clean A4 PDFs.
           </div>
-          <div class="bn-step">
-            <span class="bn-step-num">ধাপ ৪</span>
-            <h4>BDEX3 লাইসেন্স অ্যাক্টিভ করুন</h4>
-            <p>
-              যাচাই হওয়ার সাথে সাথে নতুন <code>BDEX3-...</code> কী পাবেন। <strong>Activate License</strong> বক্সে বসিয়ে
-              অ্যাক্টিভ করুন!
-              মেয়াদ পরিবর্তন হলে <strong>Sync Calendar</strong> চাপলেই আপডেট হয়ে যাবে।
-            </p>
+          <div class="soon-item">
+            <strong>💬 Live Status, OTP Monitor &amp; Updater</strong>
+            Using the chatbot dock, 2-way Telegram support replies, Calendar Sync, and <code>updater.exe</code>.
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CORE FEATURES -->
-    <section id="features">
-      <div class="sec-title">
-        <h2>Key Modules &amp; v5.0.4 Highlights</h2>
-        <span>Built for speed, reliability, and clean office output</span>
-      </div>
-      <div class="grid-3">
-        <div class="mini-card">
-          <h3>⚡ BanglarBhumi Suite &amp; OTP Fix</h3>
-          <p>Offline All-WB Excel Bulk Mutation (23 Districts, 349 Blocks, 258 ROs, 43,071 Mouzas), live per-district
-            Land Type codes, searchable Mouza dropdown, Case Year (2026/2027), and zero-interference OTP fix.</p>
-        </div>
-        <div class="mini-card">
-          <h3>🏛 DRSR / e-Nathikaran Suite</h3>
-          <p>Supports <code>igr.wb.gov.in</code> &amp; <code>wbregistration.gov.in</code> with 100% silent background
-            OCR (incl. <code>cord_login.aspx</code>), Seller/Buyer &amp; Land Details Copy/Paste, and official A4 Market
-            Value Print with WB Emblem + Nextgen e-নথিকরণ header.</p>
-        </div>
-        <div class="mini-card">
-          <h3>💬 Live Chatbot &amp; Cloud Sync</h3>
-          <p>Real-time Server Speed + 30-Min OTP Gateway monitor, 2-way Telegram support (9 AM – 2 AM),
-            <code>BDEX3-</code> ECDSA licensing with live <code>BDO3-</code> calendar expiry sync, and built-in
-            <code>updater.exe</code> checks.
-          </p>
-          <div id="docsLiveStatusMini"
-            style="margin-top:10px; padding:8px 10px; border-radius:9px; background:rgba(7,11,20,0.8); border:1px solid var(--border); font-size:11.5px; color:#7dd3fc;">
-            Loading live relay OTP pulse...</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- UPDATES TIMELINE -->
-    <section id="updates">
-      <div class="sec-title">
-        <h2>Changelog, Releases &amp; Notices</h2>
-        <span id="lastUpdatedMeta">Updated regularly via GitHub</span>
-      </div>
-
-      <div class="filter-row">
-        <button type="button" class="filter-btn active" data-filter="ALL">All</button>
-        <button type="button" class="filter-btn" data-filter="MAJOR">Major</button>
-        <button type="button" class="filter-btn" data-filter="FEATURE">Features</button>
-        <button type="button" class="filter-btn" data-filter="FIX">Fixes</button>
-        <button type="button" class="filter-btn" data-filter="NOTICE">Notices</button>
-      </div>
-
-      <div id="updatesHost" class="updates-list"></div>
-    </section>
-
-    <!-- SUPPORT & DISCLAIMER -->
-    <section id="contact">
-      <div class="sec-title">
-        <h2>Support &amp; Disclaimer (9:00 AM – 2:00 AM IST)</h2>
-      </div>
-      <div class="contact-grid">
-        <div class="card">
-          <h3 style="margin:0 0 8px; color:#fff;">Direct Support</h3>
-          <p style="margin:0 0 12px; font-size:13px; color:#cbd5e1;">
-            Open the extension ➜ <strong>License &amp; Update</strong> tab, copy your <code>BDX-XXXXXXXX</code> Device
-            ID, and reach us anytime:
-          </p>
-          <p style="margin:0 0 6px; font-size:13px;">
-            <strong>2-Way Support Bot:</strong> <a id="contactTgLink" href="https://t.me/BhumiSetu_bot" target="_blank"
-              rel="noopener">@BhumiSetu_bot</a>
-          </p>
-          <p style="margin:0 0 6px; font-size:13px;">
-            <strong>Direct Telegram:</strong> <a href="https://t.me/BhumiDeskExpert" target="_blank"
-              rel="noopener">@BhumiDeskExpert</a>
-          </p>
-          <p style="margin:0; font-size:13px;">
-            <strong>Email:</strong> <a id="contactEmailLink"
-              href="mailto:ebhumi.arif@gmail.com">ebhumi.arif@gmail.com</a>
-          </p>
-        </div>
-
-        <div class="card" style="background:rgba(245,158,11,0.08); border-color:rgba(245,158,11,0.38);">
-          <h3 style="margin:0 0 8px; color:#fbbf24;">⚠️ গুরুত্বপূর্ণ সতর্কবার্তা / Disclaimer</h3>
-          <p style="margin:0; font-size:12.5px; color:#fde68a; line-height:1.55;">
-            BhumiDesk Expert is an independent productivity tool and is <strong>not affiliated with the Government of
-              West Bengal</strong>.
-            Features depend on official BanglarBhumi (<code>banglarbhumi.gov.in</code>) and DRSR / e-Nathikaran
-            (<code>igr.wb.gov.in</code> / <code>wbregistration.gov.in</code>) portal uptime and structure.
-            Download <code>updater.exe</code> only from this official page. Licenses are non-refundable once issued.
-          </p>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      <div>© <span id="yrSpan">2026</span> BhumiDesk Expert — Built for West Bengal Advocates, Deed Writers, Law Clerks,
-        CSC/BSK, Data Entry Operators &amp; Individuals.</div>
-      <div><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></div>
+      <div>© <span id="yrSpan">2027</span> BhumiDesk Expert — Built for West Bengal Advocates, Lawyers, Deed Writers,
+        Law Clerks, CSC/BSK, Data Entry Operators &amp; Individuals.</div>
+      <div>
+        <a href="#before-buy" data-go-tab="before-buy">Before Buy</a> •
+        <a href="#news-updates" data-go-tab="news-updates">News &amp; Support *</a> •
+        <a href="#buy-license" data-go-tab="buy-license">Buy License</a>
+      </div>
     </footer>
   </main>
 
@@ -1230,28 +2019,9 @@
       "use strict";
 
       const meta = window.BHUMI_SITE_META || {};
-      const notice = window.BHUMI_NOTICE_BANNER || null;
+      const fallbackNotice = window.BHUMI_NOTICE_BANNER || null;
       const updates = Array.isArray(window.BHUMI_UPDATES) ? window.BHUMI_UPDATES : [];
-
-      if (meta.version) {
-        const cleanVer = String(meta.version).replace(/^v/i, "");
-        document.getElementById("heroVersionBadge").textContent = `✓ Live Release • v${cleanVer}`;
-      }
-      if (meta.lastUpdated) {
-        document.getElementById("lastUpdatedMeta").textContent = `Last updated: ${meta.lastUpdated}`;
-      }
-      if (meta.telegramUrl) {
-        document.getElementById("ctaTelegram").href = meta.telegramUrl;
-        const tg = document.getElementById("contactTgLink");
-        tg.href = meta.telegramUrl;
-        tg.textContent = meta.telegramHandle || meta.telegramUrl;
-      }
-      if (meta.email) {
-        const em = document.getElementById("contactEmailLink");
-        em.href = `mailto:${meta.email}`;
-        em.textContent = meta.email;
-      }
-      document.getElementById("yrSpan").textContent = String(new Date().getFullYear());
+      const TAB_IDS = ["before-buy", "who-uses", "news-updates", "guide-links", "buy-license", "features-soon"];
 
       function esc(s) {
         return String(s ?? "")
@@ -1261,10 +2031,141 @@
           .replace(/"/g, "&quot;");
       }
 
-      // Plan cards & semi-auto order builder
+      // Apply version & links from updates-data.js
+      if (meta.version) {
+        const cleanVer = String(meta.version).replace(/^v/i, "").split(" ")[0];
+        const navChip = document.getElementById("navVersionChip");
+        if (navChip) navChip.textContent = `v${cleanVer}`;
+      }
+      if (meta.lastUpdated) {
+        const el = document.getElementById("lastUpdatedMeta");
+        if (el) el.textContent = `Last updated: ${meta.lastUpdated} • Check daily *`;
+      }
+      if (meta.youtubeUrl && /^https?:\/\//i.test(meta.youtubeUrl)) {
+        const host = document.getElementById("ytLinkHost");
+        if (host) {
+          host.innerHTML = `<a class="btn btn-red btn-sm" href="${esc(meta.youtubeUrl)}" target="_blank" rel="noopener">▶ ${esc(meta.youtubeLabel || "Watch on YouTube")} ↗</a>`;
+        }
+      }
+      if (meta.telegramSupportUrl) {
+        const btn = document.getElementById("guideTgSupportBtn");
+        if (btn) {
+          btn.href = meta.telegramSupportUrl;
+          btn.textContent = `${meta.telegramSupportHandle || "@BhumiExpertSupport"} ↗`;
+        }
+      }
+      if (meta.telegramOrderUrl) {
+        const btn = document.getElementById("guideTgOrderBtn");
+        if (btn) {
+          btn.href = meta.telegramOrderUrl;
+          btn.textContent = `${meta.telegramOrderHandle || "@BhumiDeskExpert"} ↗`;
+        }
+      }
+      if (meta.telegramUrl) {
+        const btn = document.getElementById("guideTgBotBtn");
+        if (btn) {
+          btn.href = meta.telegramUrl;
+          btn.textContent = `${meta.telegramHandle || "@BhumiSetu_bot"} ↗`;
+        }
+      }
+      if (meta.email) {
+        const em = document.getElementById("guideEmailBtn");
+        if (em) em.href = `mailto:${meta.email}`;
+      }
+      if (meta.leaveStatus) {
+        const card = document.getElementById("leaveStatusCard");
+        const lbl = document.getElementById("leaveStatusLabel");
+        const msg = document.getElementById("leaveStatusMsg");
+        if (meta.leaveStatus.active && card) card.classList.add("on-leave");
+        if (lbl && meta.leaveStatus.label) lbl.textContent = meta.leaveStatus.label;
+        if (msg && meta.leaveStatus.message) msg.textContent = meta.leaveStatus.message;
+      }
+      document.getElementById("yrSpan").textContent = String(new Date().getFullYear());
+
+      // Tab Switching + Hash Routing
+      const tabBtns = document.querySelectorAll(".tab-btn[data-tab]");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+
+      function activateTab(tabId, updateHash = true) {
+        const target = TAB_IDS.includes(tabId) ? tabId : "before-buy";
+        tabBtns.forEach(btn => {
+          const isMatch = btn.getAttribute("data-tab") === target;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+          if (isMatch && typeof btn.scrollIntoView === "function") {
+            btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+        });
+        tabPanels.forEach(panel => {
+          panel.classList.toggle("active", panel.id === `tab-${target}`);
+        });
+        if (updateHash && window.location.hash !== `#${target}`) {
+          try {
+            history.replaceState(null, "", `#${target}`);
+          } catch { }
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => activateTab(btn.getAttribute("data-tab")));
+      });
+      document.querySelectorAll("[data-go-tab]").forEach(el => {
+        el.addEventListener("click", e => {
+          e.preventDefault();
+          activateTab(el.getAttribute("data-go-tab"));
+        });
+      });
+
+      const initialHash = String(window.location.hash || "").replace(/^#/, "");
+      if (initialHash === "bangla-guide") {
+        activateTab("guide-links", false);
+      } else if (initialHash === "updates" || initialHash === "contact") {
+        activateTab("news-updates", false);
+      } else if (initialHash === "features") {
+        activateTab("features-soon", false);
+      } else if (TAB_IDS.includes(initialHash)) {
+        activateTab(initialHash, false);
+      }
+
+      window.addEventListener("hashchange", () => {
+        const h = String(window.location.hash || "").replace(/^#/, "");
+        if (TAB_IDS.includes(h)) activateTab(h, false);
+      });
+
+      // Top Notice Banner Helper (deduplicates leading 📢)
+      const bannerHost = document.getElementById("noticeBannerHost");
+      function renderBanner(level, badge, title, message, dateText) {
+        if (!bannerHost) return;
+        const cls = ["warn", "info", "ok", "alert"].includes(level) ? level : "warn";
+        const cleanMsg = String(message || "").replace(/^📢\s*/, "").trim();
+        bannerHost.innerHTML = `
+          <div class="notice-banner notice-${cls}">
+            <div style="font-size:13px; max-width:900px;">
+              <span class="notice-pill">${esc(badge || "NOTICE")}</span>
+              ${title ? `<strong>${esc(title)}</strong>` : ""}
+              <div style="margin-top:4px; opacity:0.95;">${esc(cleanMsg)}</div>
+            </div>
+            <div style="font-size:11.5px; opacity:0.85; white-space:nowrap;">${esc(dateText || "")}</div>
+          </div>
+        `;
+      }
+
+      if (fallbackNotice && fallbackNotice.active) {
+        renderBanner(
+          fallbackNotice.level,
+          fallbackNotice.badge,
+          fallbackNotice.title,
+          fallbackNotice.message,
+          fallbackNotice.date
+        );
+      }
+
+      // Plan cards & Styled QR sync
       const planCardEls = document.querySelectorAll(".plan-card");
       const buyerPlanSelect = document.getElementById("buyerPlanSelect");
       const qrAmountPrompt = document.getElementById("qrAmountPrompt");
+      const qrAmountPill = document.getElementById("qrAmountPill");
       const orderStatusBox = document.getElementById("orderStatusBox");
 
       function selectPlanCode(code) {
@@ -1275,10 +2176,13 @@
         if (buyerPlanSelect) {
           buyerPlanSelect.value = isMonthly ? "MONTHLY|199|30" : "WEEKLY|99|7";
         }
+        if (qrAmountPill) {
+          qrAmountPill.textContent = isMonthly ? "₹199 • 30 Days" : "₹99 • 7 Days";
+        }
         if (qrAmountPrompt) {
           qrAmountPrompt.innerHTML = isMonthly
-            ? "Scan &amp; Pay <strong>₹199 (30 Days PRO)</strong> using Paytm, PhonePe, GPay or any UPI app"
-            : "Scan &amp; Pay <strong>₹99 (7 Days PRO)</strong> using Paytm, PhonePe, GPay or any UPI app";
+            ? "Scan &amp; Pay <strong>₹199 (30 Days PRO)</strong> after filling your details on the left."
+            : "Scan &amp; Pay <strong>₹99 (7 Days PRO)</strong> after filling your details on the left.";
         }
       }
 
@@ -1324,8 +2228,9 @@
         try {
           const text = buildValidatedOrderText();
           try { await navigator.clipboard.writeText(text); } catch { }
-          const url = `https://t.me/BhumiDeskExpert?text=${encodeURIComponent(text)}`;
-          showOrderStatus("ok", "Order copied & opening Telegram (@BhumiDeskExpert) — please attach your payment screenshot!");
+          const targetHandle = meta.telegramOrderHandle || "@BhumiDeskExpert";
+          const url = `${meta.telegramOrderUrl || "https://t.me/BhumiDeskExpert"}?text=${encodeURIComponent(text)}`;
+          showOrderStatus("ok", `Order copied & opening Telegram (${targetHandle}) — please attach your payment screenshot!`);
           window.open(url, "_blank", "noopener");
         } catch (err) {
           showOrderStatus("err", err.message);
@@ -1353,22 +2258,7 @@
         }
       });
 
-      // Notice Banner & Updates Timeline
-      const bannerHost = document.getElementById("noticeBannerHost");
-      if (notice && notice.active) {
-        const cls = ["warn", "info", "ok", "alert"].includes(notice.level) ? notice.level : "info";
-        bannerHost.innerHTML = `
-          <div class="notice-banner notice-${cls}">
-            <div style="font-size:13px;">
-              <span class="notice-pill">${esc(notice.badge || "NOTICE")}</span>
-              <strong>${esc(notice.title)}</strong>
-              <div style="margin-top:4px; opacity:0.95;">${esc(notice.message)}</div>
-            </div>
-            <div style="font-size:11.5px; opacity:0.85; white-space:nowrap;">${esc(notice.date || "")}</div>
-          </div>
-        `;
-      }
-
+      // News, Leaves & Updates Timeline
       const updatesHost = document.getElementById("updatesHost");
       let currentFilter = "ALL";
       function renderUpdates() {
@@ -1380,14 +2270,14 @@
           return;
         }
         updatesHost.innerHTML = items.map(u => {
-          const tag = String(u.tag || "NEWS").toUpperCase();
+          const tag = String(u.tag || "UPDATE").toUpperCase();
           const listHtml = Array.isArray(u.highlights) && u.highlights.length > 0
             ? `<ul>${u.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : "";
           return `
-            <article class="update-item">
+            <article class="update-item ${tag === "LEAVE" ? "is-leave" : ""}">
               <div class="update-head">
                 <div>
-                  <span class="tag tag-${esc(tag)}">${esc(tag)}</span>
+                  <span class="tag tag-${esc(tag)}">${esc(tag === "LEAVE" ? "LEAVE / HOLIDAY" : tag)}</span>
                   ${u.version ? `<span style="font-size:11.5px; color:#7dd3fc; margin-left:8px; font-weight:700;">${esc(u.version)}</span>` : ""}
                 </div>
                 <span style="font-size:12px; color:var(--muted);">${esc(u.date || "")}</span>
@@ -1410,10 +2300,11 @@
       });
       renderUpdates();
 
-      // Live /app-version + /otp-pulse check
+      // Live /app-version + /otp-pulse check (also pulls live CRM notice banner!)
       (async function loadLiveInfo() {
         const box = document.getElementById("docsLiveStatusMini");
         const verPill = document.getElementById("liveRelayVerPill");
+        const verDetail = document.getElementById("relayVersionDetail");
         const updBtn = document.getElementById("heroUpdaterBtn");
         try {
           const [vr, or] = await Promise.all([
@@ -1423,7 +2314,11 @@
           const vd = await vr.json().catch(() => null);
           if (vd && vd.ok) {
             if (verPill) verPill.textContent = `Relay Latest: v${vd.version}`;
+            if (verDetail) verDetail.textContent = `Live relay version: v${vd.version} • Updated ${vd.updatedAt ? new Date(vd.updatedAt).toLocaleString() : "recently"}`;
             if (updBtn && /^https?:\/\//i.test(vd.downloadUrl || "")) updBtn.href = vd.downloadUrl;
+            if (vd.notice && String(vd.notice).trim()) {
+              renderBanner("info", "LIVE NOTICE", "BhumiDesk Live Update / Leave Notice", vd.notice, vd.updatedAt ? vd.updatedAt.slice(0, 10) : "");
+            }
           }
           const od = await or.json().catch(() => null);
           if (box && od && od.ok) {
@@ -1433,6 +2328,7 @@
           }
         } catch {
           if (verPill) verPill.textContent = "PC Chrome & Edge";
+          if (verDetail) verDetail.textContent = "Support Hours: 9:00 AM – 2:00 AM IST";
           if (box) box.textContent = "Support Hours: 9:00 AM – 2:00 AM IST • Live Chatbot in Extension";
         }
       })();

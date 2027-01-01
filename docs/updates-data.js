@@ -1,27 +1,68 @@
-// BhumiDesk Expert v5.0.4 (PC Chromium Only) — Live News, Notices & Feature Updates
+// BhumiDesk Expert v5.0.6 (PC Chromium Only) — Live News, Notices, Leave Schedule & Feature Updates
 
 window.BHUMI_SITE_META = {
-  version: "5.0.4 (PC Chromium)",
-  lastUpdated: "30 Dec 2026",
+  version: "5.0.6 (PC Chromium)",
+  lastUpdated: "02 Jan 2027",
+  // Paste your YouTube channel or tutorial URL here when ready (e.g. "https://youtube.com/@...")
+  youtubeUrl: "",
+  youtubeLabel: "YouTube Tutorials & Updates",
   telegramUrl: "https://t.me/BhumiSetu_bot",
   telegramHandle: "@BhumiSetu_bot",
+  telegramSupportUrl: "https://t.me/BhumiExpertSupport",
+  telegramSupportHandle: "@BhumiExpertSupport",
+  telegramOrderUrl: "https://t.me/BhumiDeskExpert",
+  telegramOrderHandle: "@BhumiDeskExpert",
   email: "ebhumi.arif@gmail.com",
-  supportHours: "9:00 AM – 2:00 AM (সকাল ৯:০০ – রাত ২:০০)"
+  supportHours: "9:00 AM – 2:00 AM IST (সকাল ৯:০০ – রাত ২:০০)",
+  // Live support leave status shown on Tab 3 (News & Support)
+  leaveStatus: {
+    active: false, // set true when on holiday/leave break
+    label: "Regular Support Hours",
+    message: "Live Telegram support runs daily 9:00 AM – 2:00 AM IST. Always check this tab (*) daily for any holiday breaks or emergency leaves."
+  }
 };
 
-// Top Urgent Notice Banner
+// Top Urgent Notice Banner (fallback if Worker /app-version has no active live notice)
 window.BHUMI_NOTICE_BANNER = {
   active: true,
-  level: "info",
-  badge: "v5.0.4 PC CHROMIUM",
-  title: "BhumiDesk Expert v5.0.4 Major Update — DRSR / e-Nathikaran Suite, OTP Fix, Live Land Types & Updater",
+  level: "warn",
+  badge: "DAILY CHECK *",
+  title: "Important: Check 'News & Support' Tab Daily for Support Leaves & Portal Updates",
   message:
-    "নতুন v5.0.4 রিলিজ: BanglarBhumi 'Unable to send OTP' ফিক্স, জেলাভিত্তিক লাইভ Land Type কোড, DRSR / e-Nathikaran রিব্র্যান্ড, cord_login.aspx CAPTCHA ফিক্স, সাইলেন্ট ব্যাকগ্রাউন্ড OCR, নতুন অফিসিয়াল A4 Market Value প্রিন্ট (WB Emblem + Nextgen e-নথিকরণ), ২-ওয়ে টেলিগ্রাম DM রিপ্লাই এবং License & Update ট্যাবে বিল্ট-ইন updater.exe!",
-  date: "30 Dec 2026"
+    "Please read 'Before Buy' carefully before ordering. Live support holiday breaks, server status, and offline Plot/Khatian updates are posted daily in the 'News & Support' tab.",
+  date: "02 Jan 2027"
 };
 
-// News & Feature Updates (newest first)
+// News, Holiday Breaks, Leave Notices & Feature Updates (newest first)
+// Supported tags: LEAVE | UPDATE | MAJOR | FEATURE | FIX | NOTICE
 window.BHUMI_UPDATES = [
+  {
+    date: "01 Jan 2027",
+    tag: "LEAVE",
+    version: "Support Notice",
+    title: "New Year Holiday Notice — Docs, Downloads & Telegram Support Leave",
+    summary:
+      "BhumiDesk docs, downloads, and Telegram JSON support were closed for the rest of Jan 1 for New Year leave. Existing users continued using their tools normally.",
+    highlights: [
+      "Existing active license holders can continue using BhumiDesk Expert normally during holiday breaks",
+      "Docs, downloads, and live Telegram support reopen at 9:30 AM IST the next working day",
+      "Check this tab (*) every day before requesting offline JSON or purchasing a new license"
+    ]
+  },
+  {
+    date: "31 Dec 2026",
+    tag: "MAJOR",
+    version: "v5.0.6",
+    title: "Offline Plot & Khatian Print + Telegram JSON Request (Premium Key Only)",
+    summary:
+      "Added Premium-Key-only Offline Plot & Khatian Print support right beside the Print button so users can print records cleanly from JSON files during portal slowdowns.",
+    highlights: [
+      "Offline Plot & Khatian JSON print unlocked strictly for active BDEX3 license keys (not available in 1-Hour Free Trial)",
+      "Includes direct Telegram request (@BhumiExpertSupport) with District, Block, Mouza / JL details (minimum 30 min wait for JSON file)",
+      "Offline Plot & Khatian search quota: 6 total searches included (mixed Khatian & Plot); extra searches are ₹8 per record (also available from our Data Banks)",
+      "Updated release version across all extension modules from v5.0.5 to v5.0.6"
+    ]
+  },
   {
     date: "30 Dec 2026",
     tag: "MAJOR",
@@ -37,8 +78,8 @@ window.BHUMI_UPDATES = [
       "100% Silent Background OCR: Removed the visible floating OCR popup box so bundled Tesseract OCR solves and auto-fills CAPTCHAs quietly offscreen with zero UI clutter",
       "Redesigned Official A4 Market Value Print: New 3-column print-optimized letterhead using official Government of West Bengal Emblem + Directorate title + Nextgen e-নথিকরণ logo from igr.wb.gov.in",
       "Reconstructed Land Record Cards: Replaced the cramped 16-column (6% width) ASP.NET table with clean 4-column A4 cards (with green/amber Mutability status badges) so Bengali & English text never breaks or shrinks",
-      "2-Way Telegram Support Relay Upgrade: Full BDX-XXXXXXXX device ID support, BD-FB- ticket matching, and direct Telegram DM replies even without a Device ID (works on both new and older forwarded DMs)",
-      "New 'License & Update' Tab + Live Notices: Check for updates inside the popup, receive live /notice maintenance banners, and download updater.exe (First-Time Installer & In-Place Updater, signed CN=BhumiExpert) only when a newer version is available"
+      "2-Way Telegram Support Relay Upgrade: Full BDX-XXXXXXXX device ID support, BD-FB- ticket matching, and direct Telegram DM replies even without a Device ID",
+      "New 'License & Update' Tab + Live Notices: Check for updates inside the popup, receive live notices, and download updater.exe (signed CN=BhumiExpert) only when a newer version is available"
     ]
   },
   {
@@ -47,12 +88,12 @@ window.BHUMI_UPDATES = [
     version: "v5.0.3",
     title: "Live Chatbot Status (Server Speed + 30-Min OTP Gateway Monitor) & New BDEX3 License",
     summary:
-      "Upgraded solely for PC Chromium (Chrome & Edge) with BhumiSetu-grade ECDSA licensing, live calendar expiry sync, and real-time BanglarBhumi chatbot telemetry.",
+      "Upgraded solely for PC Chromium (Chrome & Edge) with ECDSA licensing, live calendar expiry sync, and real-time BanglarBhumi chatbot telemetry.",
     highlights: [
       "Includes 1-Hour Free Trial (single-use per PC/profile with clock-tamper & hardware lock) before purchasing PRO ₹99/Wk or ₹199/Mo",
-      "Live Chatbot Dock on BanglarBhumi: Real-time Server Speed card + 30-Min OTP Gateway Success Rate (%) right below it (free for all users, zero portal slowdown, passive zero-PII HTTP checks)",
+      "Live Chatbot Dock on BanglarBhumi: Real-time Server Speed card + 30-Min OTP Gateway Success Rate (%) right below it",
       "2-Way Telegram Live Support Chatbot (9:00 AM – 2:00 AM) via @BhumiSetu_bot with 'Other' ticket category & in-browser support replies for active BDEX3 license holders",
-      "New ECDSA P-256 License Engine (BDEX3-... keys & BDO3-... Cloud Calendar Date Sync): Update or fix customer expiry dates from CRM without re-entering keys + 1-Click Master Pause/Resume toggle"
+      "New ECDSA P-256 License Engine (BDEX3-... keys & BDO3-... Cloud Calendar Date Sync)"
     ]
   },
   {
