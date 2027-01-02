@@ -59,7 +59,7 @@ window.BHUMI_UPDATES = [
     highlights: [
       "Offline Plot & Khatian JSON print unlocked strictly for active BDEX3 license keys (not available in 1-Hour Free Trial)",
       "Includes direct Telegram request (@BhumiExpertSupport) with District, Block, Mouza / JL details (minimum 30 min wait for JSON file)",
-      "Offline Plot & Khatian search quota: 6 total searches included (mixed Khatian & Plot); extra searches are ₹8 per record (also available from our Data Banks)",
+      "Offline Plot & Khatian search quota: 6 total searches included (mixed Khatian & Plot); extra searches are ₹8 per record (depends totally on BanglarBhumi portal uptime; may be unavailable during portal downtime or maintenance)",
       "Updated release version across all extension modules from v5.0.5 to v5.0.6"
     ]
   },
